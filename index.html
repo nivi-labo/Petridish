@@ -22,15 +22,15 @@ header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:st
 .brand{display:flex;align-items:center;gap:8px}
 h1{margin:0;font:600 15px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;text-transform:uppercase}
 .brand .tagbox{font:500 10px/1 "IBM Plex Mono",monospace;text-transform:uppercase;border:1px solid var(--ink);padding:3px 5px;letter-spacing:-.01em}
-.seg{display:flex;justify-content:center;gap:2px;flex-wrap:wrap}
-.seg button{border:0;min-height:36px;padding:0 10px;background:transparent;font-size:11px;letter-spacing:-.01em}
+.seg{display:flex;justify-self:end;flex-wrap:wrap;border:1px solid var(--ink)}
+.seg button{border:0;border-left:1px solid var(--ink);min-height:38px;padding:0 16px;background:transparent;font-size:12px;letter-spacing:-.01em}.seg button:first-child{border-left:0}
 .seg button b{font-weight:400;color:var(--dim);margin-right:6px}
 .seg button.on{background:var(--acc);color:var(--ink)}
 .seg button:hover{background:var(--acc2);color:var(--ink)}
 .right{display:flex;align-items:start;gap:14px;justify-content:flex-end}
 .clock{text-align:right;font:500 10px/1.25 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:-.01em}
 .clock span{display:block;color:#a6a6a6}
-.lang{min-height:32px;padding:0 10px;font-size:10px}
+.lang{min-height:40px;padding:0 12px;font-size:10px}
 button,.btn{font-size:11px;font-weight:500;letter-spacing:-.01em;text-transform:uppercase;color:var(--ink);background:var(--bg);border:1px solid var(--ink);min-height:40px;padding:0 12px;cursor:pointer;white-space:nowrap;transition:background .12s,color .12s}
 button:hover,.btn:hover{background:var(--acc)}
 button:disabled{opacity:.3;cursor:default}button:disabled:hover{background:var(--bg)}
@@ -60,7 +60,9 @@ main{max-width:1680px;margin:0 auto;padding:0 clamp(14px,2vw,26px) 60px}
 .tmeta{position:absolute;left:0;bottom:3%;display:grid;gap:2px;font:500 10px/1.3 "IBM Plex Mono","Zen Kaku Gothic New",monospace;letter-spacing:-.01em;text-transform:uppercase;z-index:3}
 .tmeta b,.tcodeR b{font-weight:500;color:#a6a6a6}
 .tcodeR{position:absolute;right:0;bottom:3%;font:500 10px/1.3 "IBM Plex Mono",monospace;letter-spacing:-.01em;text-transform:uppercase;text-align:right;z-index:3}
-.tgo{position:absolute;left:50%;top:calc(45% + var(--dishW) / 2 + 12px);transform:translateX(-50%);z-index:3}
+.tgo{position:absolute;left:50%;top:calc(45% + var(--dishW) / 2 + 16px);transform:translateX(-50%);z-index:3}
+@media(min-width:981px){.tgo{min-height:58px;padding:0 30px;font-size:14px;gap:18px;letter-spacing:-.02em}.tgo i{font-size:18px}
+ #viewG .intro{text-align:center;margin:2px auto 12px;max-width:820px}}
 .stagebar{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:10px}
 .tcol{margin-top:14px;padding-top:12px;border-top:1px solid var(--soft)}.tcol .lab{margin:0 0 8px;color:var(--dim)}
 .tstage{position:absolute;left:50%;top:45%;width:var(--dishW);transform:translate(-50%,-50%);z-index:1}
@@ -78,7 +80,7 @@ main{max-width:1680px;margin:0 auto;padding:0 clamp(14px,2vw,26px) 60px}
 .leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
 .leads path{fill:none;stroke:var(--ink);stroke-width:1}
 .plus{position:absolute;font:300 14px/1 "Inter Tight",sans-serif;color:#bdbdbd;transform:translate(-50%,-50%);pointer-events:none}
-.wtick{position:absolute;right:0;bottom:2%;width:min(300px,30%);z-index:2}
+.wtick{position:absolute;right:0;bottom:2%;width:min(300px,30%);z-index:2}.rcol .wtick{position:static;width:auto;margin-bottom:14px}
 .ticker{background:var(--acc);height:26px;overflow:hidden;display:flex;align-items:center}
 .tk{display:flex;white-space:nowrap;font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:-.01em;text-transform:uppercase;animation:tk 40s linear infinite}
 .tk span{flex:none;padding-right:2em}
@@ -171,9 +173,12 @@ form.who .cta{justify-self:start}
 #modal img{width:100%;max-height:66vh;object-fit:contain;display:block}
 #modal p{font-size:12px;color:var(--dim);margin:10px 0}
 @media(max-width:980px){
+ header{grid-template-columns:minmax(0,1fr) auto}
+ .seg{grid-column:1/-1;order:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-self:stretch}
+ .seg button{padding:0 4px}
  .hero{height:auto;display:grid;gap:10px}
  .display,.kick,.tstage,.note,.wtick,.tmeta,.tgo{position:static;transform:none}
- .tmeta{margin-top:4px}.tgo{justify-self:center;margin-top:4px}
+ .tmeta{margin-top:4px}.tgo{justify-self:center;margin:26px 0 30px}
  #hero .tstage{position:relative;left:auto;top:auto;transform:none}.tcodeR{bottom:0}
  .display{font-size:clamp(40px,11.5vw,72px)}
  .kick{margin-top:-2px}
@@ -189,7 +194,7 @@ form.who .cta{justify-self:start}
 @media(max-width:600px){
  header{grid-template-columns:minmax(0,1fr) auto;padding-top:12px}
  .brand .tagbox{display:none}
- .seg{grid-column:1/-1;order:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--ink)}
+ .seg{grid-column:1/-1;justify-self:stretch;order:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--ink)}
  .seg button{min-height:40px;padding:0 2px;font-size:10px;border-left:1px solid var(--ink)}.seg button:first-child{border-left:0}.seg button b{display:none}
  .cell span{font-size:9px;margin-top:4px;padding-top:3px}.cell span em{display:none}
  button{padding:0 11px}}
@@ -243,10 +248,10 @@ html[lang=en] [data-lang=ja],html[lang=ja] [data-lang=en]{display:none}
    <div><p class="say" id="tstate"></p>
     <div class="notes"><p><span data-t>毎日0時に接種され、1分ごとに1ステップずつ育ちます。1日で1440ステップ。日付が変わるとシード値も変わるので、シャーレの見た目は毎日ちがいます。</span></p><p id="tnote2" hidden></p>
      <button id="toRules2" class="cta" style="margin-top:12px"><span data-t>法則の解説</span><i>→</i></button></div></div>
-   <div class="win"><div class="wbar"><span class="t">Today’s plate</span><span>/01</span></div>
+   <div class="rcol" id="rcol"><div class="win"><div class="wbar"><span class="t">Today’s plate</span><span>/01</span></div>
     <div class="wbody"><div class="tprog"><div class="tbar"><i id="tbar"></i></div><p id="tstat" class="mono"></p></div>
      <dl id="tread"></dl>
-     <div class="row end"><button id="tsnap"><span data-t>画像にする</span></button><button id="topen" class="cta"><span data-t>カスタムシャーレで開く</span><i>→</i></button></div></div></div>
+     <div class="row end"><button id="tsnap"><span data-t>画像にする</span></button><button id="topen" class="cta"><span data-t>カスタムシャーレで開く</span><i>→</i></button></div></div></div></div>
   </div>
  </section>
  <section id="viewG" hidden>
@@ -1097,6 +1102,7 @@ function renderToday(){if(!tG)return;const now=new Date(),g=tG,R=tR,S=g.scheme,n
  setTicker();
  $('tread').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
 }
+{const mq=matchMedia('(min-width:981px)'),wt=document.querySelector('.wtick'),hero=$('hero'),rc=$('rcol');const place=()=>{if(mq.matches){if(wt.parentNode!==rc)rc.prepend(wt);}else if(wt.parentNode!==hero)hero.appendChild(wt);};place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);}
 const tTarget=()=>{const n=new Date();return Math.min(1440,n.getHours()*60+n.getMinutes());};
 let tFF=null;
 function todayTick(fr){
