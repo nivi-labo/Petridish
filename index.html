@@ -131,6 +131,15 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:3px}input[type=color]::-
 .keep.on{opacity:1;background:var(--acc)}.keep.on::after{opacity:1}.keep:hover{background:rgba(255,255,255,.95)}.keep.on:hover{background:var(--acc)}
 .cell.kept span{border-top-color:var(--acc);box-shadow:0 -2px 0 var(--acc)}
 .kc{font-size:10px;letter-spacing:-.01em;margin-right:4px;min-width:15ch;font-variant-numeric:tabular-nums}.kc b{font-weight:500;background:var(--acc);padding:0 .25em;margin-right:.3em}
+.share{margin-top:14px;padding-top:12px;border-top:1px solid var(--soft)}.share .lab{margin:0 0 8px;color:var(--dim)}
+a.btn.sns{display:inline-flex;align-items:center;text-decoration:none}
+#shint{margin:8px 0 0}
+.shared{border:1px solid var(--ink);background:var(--acc2);padding:16px 18px;margin:0 0 14px;display:grid;gap:8px;justify-items:start}
+#viewP.shmode .pnorm{display:none}
+#pshared[hidden]{display:none}
+.shared .lab{margin:0}.shared .lab b{font-weight:500;background:var(--acc);padding:0 .3em}
+.shared h2{margin:0;font:500 clamp(26px,3.4vw,44px)/1.05 "Inter Tight","Zen Kaku Gothic New",sans-serif;letter-spacing:-.04em}
+.shared p{margin:0;max-width:60ch;font-size:13px;line-height:1.6}
 /* dish & personal */
 .dish{display:grid;grid-template-columns:var(--dishW) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:start;margin-top:8px}
 .stage{position:sticky;top:10px}
@@ -362,6 +371,7 @@ html[lang=en] [data-lang=ja],html[lang=ja] [data-lang=en]{display:none}
  </section>
  <section id="viewP" hidden>
   <p class="intro"><b>Your plate</b><span data-t>名前と生年月日をシード値にして、あなただけのシャーレを育てます。カードにして保存・シェアできます。</span></p>
+  <div class="shared" id="pshared" hidden><h2 id="pshTitle"></h2><p id="pshText"></p><button id="pshGo" class="cta" type="button"><span id="pshBtn"></span><i>→</i></button></div>
   <div class="dish">
    <div class="stage"><div class="plate float" id="pstage"><canvas id="pc" aria-label="あなたのシャーレ" data-ta="aria-label"></canvas><span class="tag" id="pcode"></span></div><div class="readout mono" id="pro"></div>
     <div class="stagebar"><div class="row"><button id="pplay"><span data-t>一時停止</span></button><button id="pspd"><span data-t>速度 2×</span></button></div><button id="prestart"><span data-t>はじめから</span></button></div><p class="msg" id="pmsg"></p></div>
@@ -372,11 +382,12 @@ html[lang=en] [data-lang=ja],html[lang=ja] [data-lang=en]{display:none}
       <label class="field"><i><span data-t>誕</span></i><span><small><span data-t>生年月日</span></small><input type="date" id="pdate" value="1995-12-02" min="1900-01-01"></span></label>
       <button type="submit" class="cta"><span data-t>このシードで培養する</span><i>→</i></button>
      </form></div></div>
-    <div class="win"><div class="wbar"><span class="t">02</span><span>Share</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>シェア用カード</span></h2><p class="sub2"><span data-t>生年を隠すと、生年が推測できる生後日数も一緒に隠れます</span></p>
+    <div class="win pnorm"><div class="wbar"><span class="t">02</span><span>Share</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>シェア用カード</span></h2><p class="sub2"><span data-t>生年を隠すと、生年が推測できる生後日数も一緒に隠れます</span></p>
      <div class="row"><label class="chk"><input type="checkbox" id="oName" checked><span data-t>名前</span></label><label class="chk"><input type="checkbox" id="oYear" checked><span data-t>生年</span></label><label class="chk"><input type="checkbox" id="oDays" checked><span data-t>生後日数</span></label></div>
      <div class="row" style="margin-top:6px"><button id="cLight" class="on" aria-pressed="true"><span data-t>白いカード</span></button><button id="cDark" aria-pressed="false"><span data-t>黒いカード</span></button></div>
-     <div class="row" style="margin-top:6px"><button id="pdish"><span data-t>シャーレだけ保存</span></button><button id="psnap" class="cta"><span data-t>カードを保存</span><i>→</i></button></div></div></div>
-    <div class="win"><div class="wbar"><span class="t">03</span><span>Notes</span><span class="x">×</span></div><div class="wbody"><div class="hrow"><h2><span data-t>シャーレの成り立ち</span></h2><button id="toRules" class="cta"><span data-t>法則の解説</span><i>→</i></button></div><dl id="reading" style="margin-top:8px"></dl></div></div>
+     <div class="row" style="margin-top:6px"><button id="pdish"><span data-t>シャーレだけ保存</span></button><button id="psnap" class="cta"><span data-t>カードを保存</span><i>→</i></button></div>
+     <div class="share"><p class="lab"><span data-t>シェア</span></p><div class="row"><button id="pshare" class="cta" hidden><span data-t>カード画像をシェア</span><i>↗</i></button><a class="btn sns" data-sns="x" href="#" target="_blank" rel="noopener">X</a><a class="btn sns" data-sns="threads" href="#" target="_blank" rel="noopener">Threads</a><a class="btn sns" data-sns="bsky" href="#" target="_blank" rel="noopener">Bluesky</a><a class="btn sns" data-sns="line" href="#" target="_blank" rel="noopener">LINE</a><a class="btn sns" data-sns="fb" href="#" target="_blank" rel="noopener">Facebook</a></div><p class="sub2" id="shint"></p></div></div></div>
+    <div class="win pnorm"><div class="wbar"><span class="t">03</span><span>Notes</span><span class="x">×</span></div><div class="wbody"><div class="hrow"><h2><span data-t>シャーレの成り立ち</span></h2><button id="toRules" class="cta"><span data-t>法則の解説</span><i>→</i></button></div><dl id="reading" style="margin-top:8px"></dl></div></div>
    </div>
   </div>
  </section>
@@ -696,6 +707,8 @@ function reading(name,ds,now){
 }
 const TEXS=[{k:'lum',op:.8,dm:.2,knob:true,pg:.9},{k:'mist',op:.5,dm:.1,knob:true,pg:.6},{k:'velvet',op:1,dm:.55,knob:false,pg:.5},{k:'film',op:.92,dm:.4,knob:false,pg:.8}];
 const TEXN={lum:['発光','Luminous'],mist:['霧','Mist'],velvet:['ベルベット','Velvet'],film:['水膜','Water film']};
+/* values are rounded so a shared link (which carries no name or birth date) redraws the identical plate */
+const RQ=(k,v)=>typeof v==='number'?(Math.abs(v)>=10?Math.round(v):+v.toFixed(3)):v;
 function personal(name,R){
  const seed=(hashStr(name.normalize('NFKC'))^(R.Y*10000+R.M*100+R.D))>>>0,S=scheme(name,R),c=R.ch;
  const hum=1-R.full,n=Math.min(R.lp,33),rot=((R.M*31+R.D)%360)/360*TAU;
@@ -718,7 +731,8 @@ function personal(name,R){
   else cols.push(mk(t,tx,x,y,i,cnt));});
  const lum=cols.filter(q=>q.tex==='lum').length/cols.length;
  const bubbles=[];if(cols.some(q=>q.tex==='film')){const r=rnd(seed);for(let i=0;i<9;i++){const b=r()*TAU,d=.39+r()*.07;bubbles.push([.5+Math.cos(b)*d,.5+Math.sin(b)*d,.006+r()*.02]);}}
- return{scheme:S,seed,palObj:{m:S.media,c:S.stops,p:S.pig},pat:R.layout,cols,hum,glow:lum*.9*(R.full<.5?1:.45),fuse:true,T:R.steps,bubbles,mature:{years:R.days/365.25,days:R.days},
+ const Q=v=>JSON.parse(JSON.stringify(v,RQ));
+ return{scheme:S,seed,palObj:Q({m:S.media,c:S.stops,p:S.pig}),pat:R.layout,cols:Q(cols),hum:Q(hum),glow:Q(lum*.9*(R.full<.5?1:.45)),fuse:true,T:Math.max(100,Math.round(R.steps/100)*100),bubbles:Q(bubbles),mature:{years:Math.floor(R.days/365.25),days:R.days},
   types:[...new Set(cols.map(q=>q.t))],texes:[...new Set(cols.map(q=>q.tex))],type:cols[0].t};
 }
 
@@ -728,7 +742,7 @@ const L=(ja,en)=>LANG==='en'?en:ja;
 const EN={'表示切替':'View','トップ':'Today','ギャラリー':'Gallery','シャーレ':'Plate','あなたのシャーレ':'Your plate',
  '今日の日付から育つシャーレ':'A plate growing from today’s date','画像にする':'Save image','シャーレ画面で開く':'Open in Custom plate','カスタムシャーレで開く':'Open in Custom plate',
  '毎日0時に接種され、1分ごとに1ステップずつ育ちます。12枚のランダムなシャーレは「ギャラリー」にあります。':'Inoculated at midnight every day, it grows one step per minute. Twelve random plates live in Gallery.',
- 'plates 12 · タップで拡大して接種':'plates 12 · tap to open and inoculate','キープを解除':'Clear keeps','背景':'Background','背景色を選ぶ':'Pick a background colour',
+ 'plates 12 · タップで拡大して接種':'plates 12 · tap to open and inoculate','キープを解除':'Clear keeps','シェア':'Share','カード画像をシェア':'Share card image','背景':'Background','背景色を選ぶ':'Pick a background colour',
  '画像の色で生成':'Colours from image','画像の色で生成（1〜12枚）':'Colours from 1–12 images','ランダム色に戻す':'Back to random colours','再培養':'Re-culture','12枚を画像に':'Save all 12',
  '培養中のシャーレ。タップで接種':'Growing plate. Tap to inoculate','接種する菌株':'Strain to inoculate','シャーレをタップで接種、なぞると画線培養':'Tap the plate to inoculate, drag to streak',
  '培養':'Culture','異なる菌株は阻止帯をつくり、栄養が尽きると成長が止まります':'Different strains form inhibition zones; growth stops when nutrients run out',
@@ -1007,14 +1021,14 @@ $('ann').onclick=()=>{const on=$('ann').classList.toggle('on');main.ann=on;main.
 $('snap').onclick=()=>showImg(dc,'petri-plate-'+main.sim.g.seed);
 /* personal */
 const pc=$('pc');ro.observe(pc);let pv=null,pR=null,pName='',pplay=true,pspd=2;
-function grow(){
- const name=$('pname').value.trim()||L('名無し','Anonymous'),ds=$('pdate').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(ds))return;
+function grow(nm,dd){
+ const name=nm||$('pname').value.trim()||L('名無し','Anonymous'),ds=dd||$('pdate').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(ds))return;
  const now=new Date(),R=reading(name,ds,now);if(R.days<=0&&ds>now.toISOString().slice(0,10))return;
- pR=R;pName=name;const g=personal(name,R),E=ELEM[R.el],n=Math.min(R.lp,33);
+ pR=R;pName=name;pDate=ds;const g=personal(name,R),E=ELEM[R.el],n=Math.min(R.lp,33);
  if(!pv){pv=new View(pc,DW,g);pv.ann=false;}else pv.load(g);pv.size();setAura($('pstage'),g.palObj);$('pcode').textContent=`${g.scheme.freq.toFixed(1)}.${g.scheme.Ls.nm.toFixed(0)}.${pad(Math.round(g.scheme.Hd),3)}`;
- pG=g;renderReading();
+ pG=g;renderReading();refreshShare();
 }
-let pG=null;
+let pG=null,pDate='',shared=null;
 function renderReading(){if(!pG||!pR)return;const g=pG,R=pR,E=ELEM[R.el],n=Math.min(R.lp,33);
  const full=R.full>.62?L('輪郭がくっきりと輝き、培地は明るく鮮やか','crisp, glowing outlines on a bright, vivid medium'):R.full<.38?L('湿度が高く幻想的に滲み、培地は夜の暗さ','humid, dreamy bleeding on a night-dark medium'):L('滲みと輪郭のあいだ','between soft bleeding and crisp outlines');
  const S=g.scheme,dg=v=>Math.round(((v%360)+360)%360)+'°',sw=c=>`<i style="display:inline-block;width:12px;height:12px;vertical-align:-1px;background:${toHex(c)};box-shadow:0 0 0 1px rgba(128,128,128,.4)"></i>`,fl=R.layout==='flower';
@@ -1027,7 +1041,7 @@ function renderReading(){if(!pG||!pR)return;const g=pG,R=pR,E=ELEM[R.el],n=Math.
   ['Moon on your birthday',`<b>${R.age.toFixed(1)}</b> · ${phL(R.ph)} → ${full} ${S.media.map(sw).join(' ')}`],
   ['Strains',`The 8 digits of the birth date → one strain per spore: <b>${mixL(g)}</b>`],
   ['Textures',`Each letter of the name → one texture per spore: <b>${texL(g)}</b>`],
-  ['Maturation',`<b>${R.days.toLocaleString('en-US')}</b> days alive → <b>${R.steps.toLocaleString('en-US')}</b> steps · <b>${Math.floor(R.days/365.25/15)}</b> visitor colonies (one every 15 years) · spore heads grow denser with age`],
+  ['Maturation',hideAge()?`<b>${Math.floor(R.days/365.25/15)}</b> visitor colonies (one every 15 years) · spore heads grow denser with age`:`<b>${R.days.toLocaleString('en-US')}</b> days alive → <b>${R.steps.toLocaleString('en-US')}</b> steps · <b>${Math.floor(R.days/365.25/15)}</b> visitor colonies (one every 15 years) · spore heads grow denser with age`],
   ['Fusion','Specks of light appear where hyphae from different spores meet']]
  :[['ライフパス数',`<b>${R.lp}</b> → 胞子 <b>${n}</b> 個を${fl?'フラワー・オブ・ライフ':'星形'}の頂点に配置`],
   ['名前のゲマトリア値',`<b>${R.gs}</b> → <b>${R.nn}</b> ・ ${R.ch<.5?'真っ直ぐ力強く伸びる菌糸':'細かく絡み合う繊細な菌糸'}・配色ルール「${S.harm}」`],
@@ -1038,12 +1052,12 @@ function renderReading(){if(!pG||!pR)return;const g=pG,R=pR,E=ELEM[R.el],n=Math.
   ['誕生日の月齢',`<b>${R.age.toFixed(1)}</b> ・ ${R.ph} → ${full} ${S.media.map(sw).join(' ')}`],
   ['菌株',`生年月日の8桁 → 胞子ごとの菌株：<b>${mixL(g)}</b>`],
   ['質感',`名前の各文字 → 胞子ごとの質感：<b>${texL(g)}</b>`],
-  ['熟成',`生後 <b>${R.days.toLocaleString()}</b> 日 → <b>${R.steps.toLocaleString()}</b> ステップ・来訪者 <b>${Math.floor(R.days/365.25/15)}</b> 個（15年ごとに1つ）・年齢とともに胞子の頭が増える`],
+  ['熟成',hideAge()?`来訪者 <b>${Math.floor(R.days/365.25/15)}</b> 個（15年ごとに1つ）・年齢とともに胞子の頭が増える`:`生後 <b>${R.days.toLocaleString()}</b> 日 → <b>${R.steps.toLocaleString()}</b> ステップ・来訪者 <b>${Math.floor(R.days/365.25/15)}</b> 個（15年ごとに1つ）・年齢とともに胞子の頭が増える`],
   ['結実','異なる胞子の菌糸が出会った場所に光の粒が生まれます']];
  $('reading').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
 }
 $('pdate').max=new Date().toISOString().slice(0,10);
-$('who').addEventListener('submit',e=>{e.preventDefault();grow();});
+$('who').addEventListener('submit',e=>{e.preventDefault();if(shared)leaveShared(false);grow();});
 $('pplay').onclick=()=>{pplay=!pplay;$('pplay').textContent=pplay?L('一時停止','Pause'):L('再生','Play');};
 $('pspd').onclick=()=>{pspd=(pspd+1)%SPD.length;$('pspd').textContent=L('速度 ','Speed ')+SPD[pspd]+'×';};
 $('prestart').onclick=()=>{if(pv){pv.load(pv.sim.g);pplay=true;$('pplay').textContent=L('一時停止','Pause');}};
@@ -1138,7 +1152,7 @@ function aura(x,X,Y,W,H,stops,pig,dark){
 }
 function star(x,cx,cy,R,col){x.beginPath();for(let i=0;i<16;i++){const a=-Math.PI/2+i*Math.PI/8,r=i%2?R*.36:R;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);}x.closePath();x.fillStyle=col;x.fill();}
 async function card(v,info){
- try{await Promise.all(['700 60px "Zen Kaku Gothic New"','400 30px "Zen Kaku Gothic New"','500 20px "IBM Plex Mono"','400 20px "IBM Plex Mono"'].map(f=>document.fonts.load(f)));}catch(e){}
+ if(!info.noShow)try{await Promise.all(['700 60px "Zen Kaku Gothic New"','400 30px "Zen Kaku Gothic New"','500 20px "IBM Plex Mono"','400 20px "IBM Plex Mono"'].map(f=>document.fonts.load(f)));}catch(e){}
  const Wc=1080,rows=info.rows,RH=30,top=1150,Hc=top+rows.length*RH+130,cv=mk(1);cv.width=Wc;cv.height=Hc;const x=cv.getContext('2d');
  const D=cardDark,bg=D?'#0b0d0e':'#ffffff',ink=D?'#eef2f1':'#111414',dim=D?'#8b9694':'#6f7776',line=D?'#2a3031':'#d9dcdb';
  x.fillStyle=bg;x.fillRect(0,0,Wc,Hc);x.textBaseline='alphabetic';
@@ -1163,7 +1177,7 @@ async function card(v,info){
  const fy=top+rows.length*RH+44;x.fillStyle=ink;x.fillRect(60,fy-26,960,1);
  x.textAlign='left';x.font=`400 26px ${G}`;x.fillText(info.msg,60,fy+14);x.font=`400 17px ${M}`;x.fillStyle=dim;x.fillText(info.foot,60,fy+52);
  x.textAlign='right';x.fillText('Petri dish — colony growth simulator',1020,fy+52);const tw=x.measureText('Petri dish — colony growth simulator').width;star(x,1020-tw-16,fy+46,8,dim);
- showImg(cv,info.file);
+ if(!info.noShow)showImg(cv,info.file);return cv;
 }
 const lpos=(f,a,b)=>Math.log(f/a)/Math.log(b/a);
 function personalInfo(){
@@ -1183,6 +1197,58 @@ $('oYear').addEventListener('change',()=>{const on=$('oYear').checked;$('oDays')
 const setCard=d=>{cardDark=d;$('cLight').classList.toggle('on',!d);$('cDark').classList.toggle('on',d);$('cLight').setAttribute('aria-pressed',!d);$('cDark').setAttribute('aria-pressed',d);};
 $('cLight').onclick=()=>setCard(false);$('cDark').onclick=()=>setCard(true);
 $('psnap').onclick=()=>{if(pv&&pR)card(pv,personalInfo());};
+const SITE='https://nivi-labo.github.io/Petridish/',TAGS=['MyPetriDish'];
+const hideAge=()=>!!shared;
+const rq=RQ;
+const b64u=u8=>{let t='';for(let i=0;i<u8.length;i++)t+=String.fromCharCode(u8[i]);return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+const ub64=t=>{const b=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;};
+async function zip(u8,inflate){const cs=inflate?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw');const st=new Blob([u8]).stream().pipeThrough(cs);return new Uint8Array(await new Response(st).arrayBuffer());}
+const canZip=typeof CompressionStream!=='undefined'&&typeof DecompressionStream!=='undefined';
+// recipe = only what the simulation needs to redraw the plate: no name, no birth date, age rounded down to whole years
+function recipe(g,withName){const o={v:2,s:g.seed,m:g.palObj.m,c:g.palObj.c,p:g.palObj.p,pat:g.pat,cols:g.cols.map(c=>({t:c.t,x:c.x,y:c.y,n:c.n,a0:c.a0,o:c.o})),hum:g.hum,glow:g.glow,b:g.bubbles,
+ T:Math.max(100,Math.round(g.T/100)*100),Y:Math.floor(g.mature?g.mature.years:0)};if(withName)o.n=pName;return o;}
+let shareCache=SITE,shareSeq=0;
+async function refreshShare(){const my=++shareSeq;if(!pG||shared){shareCache=SITE;updSNS();return;}
+ const u8=new TextEncoder().encode(JSON.stringify(recipe(pG,$('oName').checked),rq));let tok;
+ try{tok=canZip?'z'+b64u(await zip(u8)):'j'+b64u(u8);}catch(e){tok='j'+b64u(u8);}
+ if(my!==shareSeq)return;shareCache=SITE+'?p='+tok;updSNS();}
+const shareURL=()=>shareCache;
+function updSNS(){document.querySelectorAll('a.sns').forEach(a=>{a.href=snsURL(a.dataset.sns);});}
+function sharedG(o){const hx3=a=>a.map(Number);return{seed:o.s>>>0,palObj:{m:o.m.map(hx3),c:o.c.map(hx3),p:hx3(o.p)},pat:o.pat,cols:o.cols,hum:+o.hum,glow:+o.glow,fuse:true,T:+o.T,bubbles:o.b||[],
+ mature:{years:+o.Y,days:Math.round(o.Y*365.25)},types:[...new Set(o.cols.map(c=>c.t))],texes:[]};}
+function renderShared(){const on=!!shared;$('pshared').hidden=!on;$('viewP').classList.toggle('shmode',on);if(!on)return;
+ const code='PL-'+pad((shared.g.seed>>>0)%10000,4);
+ $('pshTitle').textContent=shared.n?L(`${shared.n} さんのシャーレ`,`${shared.n}’s petri dish`):L(`${code} のシャーレ`,`Plate ${code}`);
+ $('pshText').textContent=L('名前と誕生日から育った、この人だけのカビです。あなたの名前と誕生日だと、どんなカビが育つでしょう？','A mould grown from someone’s name and birthday. What would grow from yours?');
+ $('pshBtn').textContent=L('あなたの誕生日のシャーレを見る','See the plate from your birthday');}
+function leaveShared(focus){shared=null;try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}renderShared();
+ if(focus){$('pname').value='';$('pdate').value='';const f=$('who');f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{try{$('pname').focus({preventScroll:true});}catch(e){}},400);}}
+$('pshGo').onclick=()=>leaveShared(true);
+['oName','oYear','oDays'].forEach(k=>$(k).addEventListener('change',refreshShare));
+setTimeout(async()=>{let q=null;try{q=new URLSearchParams(location.search).get('p');}catch(e){}if(!q)return;
+ try{let u8=ub64(q.slice(1));if(q[0]==='z')u8=await zip(u8,true);else if(q[0]!=='j')return;
+  const o=JSON.parse(new TextDecoder().decode(u8));if(o.v!==2||!Array.isArray(o.cols)||!o.cols.length||o.cols.length>40)return;
+  const g=sharedG(o);shared={n:typeof o.n==='string'?o.n.slice(0,40):'',g};
+  pR=null;pG=null;$('pname').value='';$('pdate').value='';
+  if(!pv){pv=new View(pc,DW,g);pv.ann=false;}else pv.load(g);setAura($('pstage'),g.palObj);$('pcode').textContent='';
+  renderShared();show('p');pv.size();}catch(e){shared=null;console.error(e);}},0);
+function shareText(){return L('名前と誕生日から、わたしだけのカビが育ちました ✴︎ あなたの誕生日だと、どんなカビが育つ？','A mould grown from my name and birthday ✴︎ What would grow from yours?');}
+function snsURL(k){const t=shareText(),u=shareURL(),e=encodeURIComponent,h=TAGS.map(x=>'#'+x).join(' ');
+ return k==='x'?`https://x.com/intent/post?text=${e(t)}&url=${e(u)}&hashtags=${e(TAGS.join(','))}`
+  :k==='threads'?`https://www.threads.net/intent/post?text=${e(t+'\n'+u+'\n'+h)}`
+  :k==='bsky'?`https://bsky.app/intent/compose?text=${e(t+'\n'+u+'\n'+h)}`
+  :k==='line'?`https://social-plugins.line.me/lineit/share?url=${e(u)}&text=${e(t)}`
+  :`https://www.facebook.com/sharer/sharer.php?u=${e(u)}`;}
+document.querySelectorAll('a.sns').forEach(a=>{const upd=()=>{a.href=snsURL(a.dataset.sns);};a.addEventListener('pointerdown',upd);a.addEventListener('focus',upd);a.addEventListener('click',upd);upd();});
+function dataBlob(d){const b=atob(d.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:'image/png'});}
+let canFileShare=false;try{canFileShare=!!(navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]}));}catch(e){}
+$('pshare').hidden=!canFileShare;
+function shareHint(){$('shint').textContent=canFileShare?L('「カード画像をシェア」でInstagramやLINEなどのアプリに画像ごと送れます。各SNSのボタンは文章とURLを投稿します。URLを開くと、このシャーレがそのまま表示されます。URLに生年月日は入りません。名前は「名前」にチェックがあるときだけ表示用に入ります。','“Share card image” sends the image to apps like Instagram or LINE. The other buttons post text and the URL, which opens this very plate. The URL never contains your birth date; your name is included only when “Name” is checked.'):L('各SNSのボタンは文章とURLを投稿します。URLを開くと、このシャーレがそのまま表示されます。URLに生年月日は入りません。名前は「名前」にチェックがあるときだけ表示用に入ります。画像を付けるときやInstagramへは「カードを保存」した画像を使ってください。','These buttons post text and the URL, which opens this very plate. The URL never contains your birth date; your name is included only when “Name” is checked. To add the image, or for Instagram, use “Save card” first.');}
+shareHint();
+$('pshare').onclick=async()=>{if(!pv||!pR)return;const info=personalInfo();info.noShow=true;const cv=await card(pv,info);
+ const f=new File([dataBlob(cv.toDataURL('image/png'))],info.file+'.png',{type:'image/png'});
+ try{await navigator.share({files:[f],text:shareText()+'\n'+shareURL()+'\n'+TAGS.map(x=>'#'+x).join(' ')});}
+ catch(e){if(e&&e.name!=='AbortError'){$('shint').textContent=L('この端末ではシェアできませんでした。「カードを保存」から保存してください。','Sharing failed on this device. Use “Save card” instead.');}}};
 $('pdish').onclick=()=>{if(!pv)return;const c=mk(1200);pv.drawTo(c.getContext('2d'),600,600,540);showImg(c,'petri-dish-'+pv.sim.g.seed);};
 $('tsnap').onclick=()=>{if(!tv)return;const s=tv.sim,S=s.g.scheme,R=reading(dayName(+tDay.slice(5,7),+tDay.slice(8)),tDay,new Date()),n=Math.min(R.lp,33),now=new Date();
  card(tv,{year:tDay.slice(0,4),kind:'TODAY’S PLATE',title:tDay.replace(/-/g,'.'),num:S.P[0],code:`${S.freq.toFixed(1)}.${S.Ls.nm.toFixed(0)}.${pad(Math.round(S.Hd),3)}`,tag:`${pad(now.getHours(),2)}:${pad(now.getMinutes(),2)}`,
@@ -1194,6 +1260,7 @@ $('tsnap').onclick=()=>{if(!tv)return;const s=tv.sim,S=s.g.scheme,R=reading(dayN
 $('lang').onclick=()=>{LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('petri-lang2',LANG);}catch(e){}
  applyStatic();modalHint();renderToday();renderReading();if(main)paintUI();
  playUI();$('spd').textContent=L('速度 ','Speed ')+SPD[spd]+'×';
+ shareHint();renderShared();
  $('pplay').textContent=pplay?L('一時停止','Pause'):L('再生','Play');$('pspd').textContent=L('速度 ','Speed ')+SPD[pspd]+'×';
  if(gBuilt){keepUI();views.forEach((v,i)=>{const c=grid.children[i]&&grid.children[i].querySelector('.open');if(c)c.setAttribute('aria-label',L('プレート ','Open plate ')+pad(v.sim.g.seed%10000,4)+L(' を開く',''));});}
  if(gPals&&!$('gprev').hidden)$('gprev').innerHTML=prevMulti();if(imgPal&&!$('dprev').hidden)$('dprev').innerHTML=prevHTML(imgPal,imgUrl);
@@ -1220,10 +1287,10 @@ function loop(){
  else if(mode==='d'&&main){if(playing&&!main.done){main.acc+=SPD[spd];const n=main.acc|0;main.acc-=n;if(n||fr%2)main.tick(n,true);}
   if(fr-roT>8){roT=fr;const s=main.sim;$('ro').innerHTML=`<span><b>PL-${pad(s.g.seed%10000,4)}</b></span><span>t <b>${pad(s.t,5)}</b></span><span>${L('菌端','tips')} <b>${s.tips.length}</b></span><span>${L('コロニー','colonies')} <b>${s.cols.length}</b></span><span>${!s.tips.length?L('成長停止','stopped'):playing?L('培養中','growing'):L('一時停止','paused')}</span>`;}}
  else if(mode==='p'&&pv){if(pplay&&!pv.done){pv.acc+=SPD[pspd];const n=pv.acc|0;pv.acc-=n;if(n||fr%2)pv.tick(n,true);}
-  if(fr-roT>6){roT=fr;const s=pv.sim,d=pday();
-   $('pro').innerHTML=`<span><b>seed ${s.g.seed}</b></span><span>day <b>${d.toLocaleString()}</b> / ${pR.days.toLocaleString()}</span><span>${L('菌端','tips')} <b>${s.tips.length}</b></span><span>${L('結実','fusions')} <b>${s.sparks.length}</b></span>`;
+  if(fr-roT>6&&(pR||shared)){roT=fr;const s=pv.sim,d=pR?pday():0;
+   const ha=hideAge();$('pro').innerHTML=`<span><b>seed ${s.g.seed}</b></span><span>${ha?`${Math.round(Math.min(1,s.t/Math.max(1,s.T))*100)}%`:`day <b>${d.toLocaleString()}</b> / ${pR.days.toLocaleString()}`}</span><span>${L('菌端','tips')} <b>${s.tips.length}</b></span><span>${L('結実','fusions')} <b>${s.sparks.length}</b></span>`;
    const m=$('pmsg');m.textContent='';const b=document.createElement('b');b.textContent=d.toLocaleString();
-   const gr=growing(s);if(LANG==='en')m.append(gr?'Maturing… day ':'',b,gr?'':' days of life, unfolding since you were born');else m.append(gr?'熟成中… ':'あなたがこの世に生まれてから ',b,gr?' 日目':' 日分の生命の広がり');}}
+   const gr=growing(s);if(ha){m.textContent=gr?L('熟成中…','Maturing…'):L('熟成しました','Fully matured');}else if(LANG==='en')m.append(gr?'Maturing… day ':'',b,gr?'':' days of life, unfolding since you were born');else m.append(gr?'熟成中… ':'あなたがこの世に生まれてから ',b,gr?' 日目':' 日分の生命の広がり');}}
 }
 let saved='#ffffff';try{saved=localStorage.getItem('petri-bg3')||saved;}catch(e){}
 buildToday();setBg(saved);if(location.hash==='#rules')show('r');requestAnimationFrame(loop);
