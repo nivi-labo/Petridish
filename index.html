@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Petri dish</title>
+<title>Petri dish — digital agar art</title>
+<meta name="description" content="名前や誕生日、今日の日付から架空のカビが培養皿の中で育つデジタルアガーアート。Digital agar art: imaginary moulds grown from names, birthdays and dates.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -227,7 +228,7 @@ html[lang=en] [data-lang=ja],html[lang=ja] [data-lang=en]{display:none}
 @media(prefers-reduced-motion:reduce){.tk{animation:none}button,.cell canvas{transition:none}}
 </style></head><body>
 <header>
- <div class="brand"><svg class="mk" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" style="width:15px;height:15px"><path d="M22 2v40M2 22h40M7.9 7.9l28.2 28.2M36.1 7.9 7.9 36.1"/></svg><h1>Petri dish</h1><span class="tagbox">colony growth simulator</span></div>
+ <div class="brand"><svg class="mk" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" style="width:15px;height:15px"><path d="M22 2v40M2 22h40M7.9 7.9l28.2 28.2M36.1 7.9 7.9 36.1"/></svg><h1>Petri dish</h1><span class="tagbox">digital agar art</span></div>
  <nav class="seg" aria-label="表示切替" data-ta="aria-label"><button id="tabT" class="on"><b>01</b><span data-t>今日</span></button><button id="tabP"><b>02</b><span data-t>あなたのシャーレ</span></button><button id="tabD"><b>03</b><span data-t>カスタムシャーレ</span></button><button id="tabG"><b>04</b><span data-t>plate12</span></button></nav>
  <div class="right"><button id="lang" class="lang" aria-label="Switch language">EN</button></div>
 </header>
@@ -235,7 +236,7 @@ html[lang=en] [data-lang=ja],html[lang=ja] [data-lang=en]{display:none}
  <section id="viewT">
   <div class="hero" id="hero">
    <h2 class="display"><span id="tdate"></span><span class="g">(<span id="twdEn"></span>)</span><br>In culture.</h2>
-   <p class="kick seedx" id="tabout"><b>ABOUT</b><span data-t>名前や誕生日、今日の日付、画像の色をシード値にして、架空のカビが培養皿の中で育っていく様子を描くジェネラティブアートです。</span></p>
+   <p class="kick seedx" id="tabout"><b>ABOUT</b><span data-t>名前や誕生日、今日の日付、画像の色をシード値にして、架空のカビが培養皿の中で育っていくデジタルアガーアートです。</span></p>
    <div class="tstage" id="tstage">
     <div class="plate float" id="tplate"><canvas id="tc" aria-label="今日の日付から育つシャーレ" data-ta="aria-label"></canvas><span class="tagl" id="ttime" hidden></span></div>
     <div class="tmeta"><span id="twd"></span><span><b>Local time</b> <span id="clock"></span></span></div>
@@ -299,6 +300,7 @@ html[lang=en] [data-lang=ja],html[lang=ja] [data-lang=en]{display:none}
    <button id="rBack"><span data-t>← 戻る</span></button>
   </div>
   <div data-lang="ja">
+   <p class="rlead"><b>アガーアート</b>は、寒天培地（アガー）に微生物を培養して描くアートです。Petri dishはそのデジタル版、<b>デジタルアガーアート</b>。微生物の代わりに、計算が菌糸を伸ばします。</p>
    <p class="rlead">このサイトのシャーレは、すべて決まった計算から育ちます。偶然に見える揺らぎも、入力から作った<b>シード値</b>で決まっているので、同じ入力からはいつも同じシャーレが生まれます。</p>
    <div class="rgrid">
     <div class="win"><div class="wbar"><span class="t">A</span><span>Seed</span><span class="x">×</span></div><div class="wbody"><h3>入力とシード値</h3>
@@ -334,6 +336,7 @@ html[lang=en] [data-lang=ja],html[lang=ja] [data-lang=en]{display:none}
    </div>
   </div>
   <div data-lang="en">
+   <p class="rlead"><b>Agar art</b> is painted with living microbes cultured on agar. Petri dish is its digital counterpart — <b>digital agar art</b>, where calculations grow the hyphae instead of microbes.</p>
    <p class="rlead">Every plate on this site grows from fixed calculations. Even the randomness is decided by a <b>seed</b> made from the inputs, so the same inputs always grow the same plate.</p>
    <div class="rgrid">
     <div class="win"><div class="wbar"><span class="t">A</span><span>Seed</span><span class="x">×</span></div><div class="wbody"><h3>Inputs and seed</h3>
@@ -764,7 +767,7 @@ const EN={'表示切替':'View','トップ':'Today','ギャラリー':'Gallery',
  '12個のシャーレがランダムに生成されます。気に入ったものを「キープ」して再培養すると残りだけが入れ替わり、自分だけの12個のセットを作れます。画像から色を抽出して生成することもできます。':'Twelve plates are generated at random. Keep the ones you like and reroll: only the rest are replaced, so you can build your own set of twelve. You can also grow them from colours extracted from images.',
  '空の培地に菌株を選んで接種し、自由に培養します。菌株ごとの色や培地の色も変えられます。':'Start from an empty medium, pick strains and inoculate freely. Colours can be set per strain and for the medium.',
  '名前と生年月日をシード値にして、あなただけのシャーレを育てます。カードにして保存・シェアできます。':'Your name and date of birth become the seed for a plate that is yours alone. Save it as a card to share.','周波数':'Frequency','惑星音':'Planetary tone','月齢':'Moon','胞子':'Spores',
- '名前や誕生日、今日の日付、画像の色をシード値にして、架空のカビが培養皿の中で育っていく様子を描くジェネラティブアートです。':'A generative-art simulator: names, birthdays, today’s date and image colours become seeds for imaginary moulds growing in a petri dish.',
+ '名前や誕生日、今日の日付、画像の色をシード値にして、架空のカビが培養皿の中で育っていくデジタルアガーアートです。':'Digital agar art: names, birthdays, today’s date and image colours become seeds for imaginary moulds growing in a petri dish.',
 '毎日0時に接種され、1分ごとに1ステップずつ育ちます。1日で1440ステップ。日付が変わるとシード値も変わるので、シャーレの見た目は毎日ちがいます。':'Inoculated at 00:00 every day. One step per minute, 1440 steps a day. The seed changes with the date, so the plate looks different every day.',
  '12枚のランダムなシャーレは「plate12」に、名前と誕生日から育つシャーレは「あなたのシャーレ」にあります。':'Twelve random plates live in Plate 12; a plate grown from your name and birthday lives in Your plate.','画像を保存':'Save image','培養中のシャーレ':'Growing plate'};
 const STR_EN={hy:'Radial hyphae',de:'Dendritic',ri:'Concentric rings',sw:'Swarm lines',ye:'Yeast spots',co:'Cotton'};
@@ -1176,7 +1179,7 @@ async function card(v,info){
    x.fillStyle=ink;x.fillRect(bx+p*bw-6,y-11.5,12,12);}});
  const fy=top+rows.length*RH+44;x.fillStyle=ink;x.fillRect(60,fy-26,960,1);
  x.textAlign='left';x.font=`400 26px ${G}`;x.fillText(info.msg,60,fy+14);x.font=`400 17px ${M}`;x.fillStyle=dim;x.fillText(info.foot,60,fy+52);
- x.textAlign='right';x.fillText('Petri dish — colony growth simulator',1020,fy+52);const tw=x.measureText('Petri dish — colony growth simulator').width;star(x,1020-tw-16,fy+46,8,dim);
+ x.textAlign='right';x.fillText('Petri dish — digital agar art',1020,fy+52);const tw=x.measureText('Petri dish — digital agar art').width;star(x,1020-tw-16,fy+46,8,dim);
  if(!info.noShow)showImg(cv,info.file);return cv;
 }
 const lpos=(f,a,b)=>Math.log(f/a)/Math.log(b/a);
