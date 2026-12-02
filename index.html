@@ -1098,9 +1098,13 @@ function renderToday(){if(!tG)return;const now=new Date(),g=tG,R=tR,S=g.scheme,n
  $('tread').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
 }
 const tTarget=()=>{const n=new Date();return Math.min(1440,n.getHours()*60+n.getMinutes());};
+let tFF=null;
 function todayTick(fr){
- if(!tv)return 0;const s=tv.sim,tg=tTarget(),t0=performance.now(),far=tg-s.t>2;let n=0;
- while(s.t<tg&&performance.now()-t0<(far?12:5)){s.step();if(s.idle<200)s.diffuse();n++;}
+ if(!tv)return 0;const s=tv.sim,tg=tTarget(),t0=performance.now(),far=tg-s.t>2;let n=0,goal=tg;
+ if(far){if(!tFF||tFF.sim!==s||!tFF.on)tFF={sim:s,on:true,t0,from:s.t,D:(6+(tg-s.t)/1440*8)*1000};
+  const e=Math.min(1,(t0-tFF.t0)/tFF.D);goal=Math.round(tFF.from+(tg-tFF.from)*(e<.5?2*e*e:1-2*(1-e)*(1-e)));}
+ else if(tFF)tFF.on=false;
+ while(s.t<goal&&performance.now()-t0<(far?12:5)){s.step();if(s.idle<200)s.diffuse();n++;}
  if(n){tv.render();if(!far||fr%30===0)setTicker();}
  if(n||fr%20===0){const now=new Date(),sec=60-now.getSeconds();
   $('tbar').style.width=(s.t/1440*100).toFixed(2)+'%';$('ttime').textContent=`${pad(now.getHours(),2)}:${pad(now.getMinutes(),2)}`;
