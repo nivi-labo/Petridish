@@ -52,8 +52,17 @@ main{max-width:1680px;margin:0 auto;padding:0 clamp(14px,2vw,26px) 60px}
 /* hero */
 .hero{position:relative;height:clamp(660px,92vh,980px);margin-top:4px}
 .display{position:absolute;left:0;top:0;margin:0;pointer-events:none;font:500 clamp(54px,7.2vw,112px)/.86 "Inter Tight",sans-serif;letter-spacing:-.065em;text-transform:uppercase;z-index:2}
-.display .g{color:#b5b5b5}
-.kick{z-index:2;position:absolute;left:2px;top:calc(clamp(54px,7.2vw,112px)*1.8);margin:0;font:500 10px/1.3 "IBM Plex Mono","Zen Kaku Gothic New",monospace;text-transform:uppercase;letter-spacing:-.01em;max-width:30ch}
+.display .g{color:#b5b5b5;margin-left:.08em}
+.kick{z-index:2;position:absolute;left:2px;top:calc(clamp(54px,7.2vw,112px)*1.82);margin:0;font:500 10.5px/1.45 "IBM Plex Mono","Zen Kaku Gothic New",monospace;letter-spacing:-.01em;max-width:44ch}
+.kick b{font-weight:500;background:var(--acc);padding:0 .25em;margin-right:.4em}
+.intro{margin:2px 0 10px;font:500 11px/1.5 "IBM Plex Mono","Zen Kaku Gothic New",monospace;letter-spacing:-.01em;color:var(--dim);max-width:92ch}
+.intro b{font-weight:500;color:var(--ink);text-transform:uppercase;margin-right:.6em}.intro b::after{content:" /"}
+.tmeta{position:absolute;left:0;bottom:3%;display:grid;gap:2px;font:500 10px/1.3 "IBM Plex Mono","Zen Kaku Gothic New",monospace;letter-spacing:-.01em;text-transform:uppercase;z-index:3}
+.tmeta b,.tcodeR b{font-weight:500;color:#a6a6a6}
+.tcodeR{position:absolute;right:0;bottom:3%;font:500 10px/1.3 "IBM Plex Mono",monospace;letter-spacing:-.01em;text-transform:uppercase;text-align:right;z-index:3}
+.tgo{position:absolute;left:50%;top:calc(45% + var(--dishW) / 2 + 12px);transform:translateX(-50%);z-index:3}
+.stagebar{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:10px}
+.tcol{margin-top:14px;padding-top:12px;border-top:1px solid var(--soft)}.tcol .lab{margin:0 0 8px;color:var(--dim)}
 .tstage{position:absolute;left:50%;top:45%;width:var(--dishW);transform:translate(-50%,-50%);z-index:1}
 .plate{position:relative;background-size:cover}
 .plate canvas{display:block;width:100%;aspect-ratio:1}
@@ -65,7 +74,7 @@ main{max-width:1680px;margin:0 auto;padding:0 clamp(14px,2vw,26px) 60px}
 .note{position:absolute;max-width:190px;z-index:2}
 .note p{margin:4px 0 0;font:500 10px/1.3 "IBM Plex Mono","Zen Kaku Gothic New",monospace;text-transform:uppercase;letter-spacing:-.01em}
 .note p b{display:block;font:500 15px/1.15 "Inter Tight","Zen Kaku Gothic New",sans-serif;letter-spacing:-.03em;text-transform:none;margin-bottom:3px}
-.n1{right:2%;top:12%}.n2{right:0;top:56%}.n3{left:1%;top:44%}.n4{left:5%;top:78%}
+.n1{right:2%;top:12%}.n2{right:0;top:52%}.n3{left:1%;top:40%}.n4{right:1%;top:71%}
 .leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
 .leads path{fill:none;stroke:var(--ink);stroke-width:1}
 .plus{position:absolute;font:300 14px/1 "Inter Tight",sans-serif;color:#bdbdbd;transform:translate(-50%,-50%);pointer-events:none}
@@ -82,8 +91,8 @@ main{max-width:1680px;margin:0 auto;padding:0 clamp(14px,2vw,26px) 60px}
 .say .box{border:1px solid var(--ink);padding:0 .12em;white-space:nowrap}
 .say .hl{background:var(--acc);padding:0 .1em;white-space:nowrap}
 .say .mk{width:.62em;height:.62em;vertical-align:.08em}
-.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(28px,4vw,52px)}
-.notes p{margin:0;font:500 10px/1.35 "IBM Plex Mono","Zen Kaku Gothic New",monospace;text-transform:uppercase;letter-spacing:-.01em;max-width:34ch}
+.notes{display:block;margin-top:clamp(24px,3.4vw,44px)}
+.notes p{margin:0;font:500 11px/1.5 "IBM Plex Mono","Zen Kaku Gothic New",monospace;text-transform:uppercase;letter-spacing:-.01em;max-width:none;line-break:strict;text-wrap:pretty}
 .tprog{margin:0 0 10px}.tbar{height:6px;border:1px solid var(--ink)}.tbar i{display:block;height:100%;width:0;background:var(--acc)}
 #tstat{margin:7px 0 0;font-size:10px;letter-spacing:-.01em;text-transform:uppercase;color:var(--dim)}
 dl{margin:0}
@@ -113,6 +122,13 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:3px}input[type=color]::-
 .mprev{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
 .mprev figure{margin:0}.mprev img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border:1px solid var(--ink)}
 .mprev figcaption{font-size:9px;margin:3px 0 2px;letter-spacing:-.01em}.mprev .pbar{height:8px}
+.cell{position:relative}.cell .open{display:block;width:100%;padding:0;min-height:0;border:0;background:transparent}.cell .open:hover{background:transparent}.cell .open:hover canvas{transform:translateY(-2px)}
+.keep{position:absolute;top:4px;right:4px;width:18px;height:18px;min-height:0;padding:0;border:1px solid var(--ink);background:rgba(255,255,255,.85);opacity:.45;transition:opacity .15s}
+.keep::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);opacity:0}
+.cell:hover .keep,.keep:focus-visible{opacity:1}@media (hover:none){.keep{opacity:.8}}
+.keep.on{opacity:1;background:var(--acc)}.keep.on::after{opacity:1}.keep:hover{background:rgba(255,255,255,.95)}.keep.on:hover{background:var(--acc)}
+.cell.kept span{border-top-color:var(--acc);box-shadow:0 -2px 0 var(--acc)}
+.kc{font-size:10px;letter-spacing:-.01em;margin-right:4px;min-width:15ch;font-variant-numeric:tabular-nums}.kc b{font-weight:500;background:var(--acc);padding:0 .25em;margin-right:.3em}
 /* dish & personal */
 .dish{display:grid;grid-template-columns:var(--dishW) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:start;margin-top:8px}
 .stage{position:sticky;top:10px}
@@ -156,7 +172,9 @@ form.who .cta{justify-self:start}
 #modal p{font-size:12px;color:var(--dim);margin:10px 0}
 @media(max-width:980px){
  .hero{height:auto;display:grid;gap:10px}
- .display,.kick,.tstage,.note,.wtick{position:static;transform:none}
+ .display,.kick,.tstage,.note,.wtick,.tmeta,.tgo{position:static;transform:none}
+ .tmeta{margin-top:4px}.tgo{justify-self:center;margin-top:4px}
+ #hero .tstage{position:relative;left:auto;top:auto;transform:none}.tcodeR{bottom:0}
  .display{font-size:clamp(40px,11.5vw,72px)}
  .kick{margin-top:-2px}
  .tstage{margin-top:-9vw!important}
@@ -167,7 +185,7 @@ form.who .cta{justify-self:start}
  .wtick{width:100%}
  .lower,.dish{grid-template-columns:minmax(0,1fr)}
  .stage{position:static}
- .notes{grid-template-columns:minmax(0,1fr)}}
+}
 @media(max-width:600px){
  header{grid-template-columns:minmax(0,1fr) auto;padding-top:12px}
  .brand .tagbox{display:none}
@@ -175,21 +193,40 @@ form.who .cta{justify-self:start}
  .seg button{min-height:40px;padding:0 2px;font-size:10px;border-left:1px solid var(--ink)}.seg button:first-child{border-left:0}.seg button b{display:none}
  .cell span{font-size:9px;margin-top:4px;padding-top:3px}.cell span em{display:none}
  button{padding:0 11px}}
+.hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px}
+html[lang=en] [data-lang=ja],html[lang=ja] [data-lang=en]{display:none}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin:6px 0 10px}
+.rtitle{margin:0;font:500 clamp(54px,7.2vw,112px)/.86 "Inter Tight",sans-serif;letter-spacing:-.065em;text-transform:uppercase}.rtitle .g{color:#b5b5b5}
+.rlead{margin:0 0 26px;max-width:62ch;font:500 clamp(20px,2vw,28px)/1.25 "Inter Tight","Zen Kaku Gothic New",sans-serif;letter-spacing:-.035em}
+.rlead b{font-weight:500;background:var(--acc);padding:0 .12em}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.rwide{grid-column:1/-1}
+.win h3{margin:0 0 10px;font:500 22px/1.1 "Inter Tight","Zen Kaku Gothic New",sans-serif;letter-spacing:-.04em}
+.rule{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:2px 8px;align-items:baseline;padding:9px 0;border-top:1px solid var(--soft)}
+.rule .in{font:500 11px/1.3 "IBM Plex Mono","Zen Kaku Gothic New",monospace;text-transform:uppercase;letter-spacing:-.01em}
+.rule .ar{font:400 12px/1 "IBM Plex Mono",monospace;color:var(--dim)}
+.rule .out{font:500 15px/1.2 "Inter Tight","Zen Kaku Gothic New",sans-serif;letter-spacing:-.025em}.rule .out{background:linear-gradient(transparent 62%,var(--acc2) 62%)}
+.rule p{grid-column:1/-1;margin:3px 0 0;font-size:13px;line-height:1.55;color:#333}
+.rtext{margin:0;font-size:14px;line-height:1.65;max-width:90ch}
+.rnote{margin:12px 0 0;font:500 10.5px/1.5 "IBM Plex Mono","Zen Kaku Gothic New",monospace;color:var(--dim);max-width:90ch}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.tk{animation:none}button,.cell canvas{transition:none}}
 </style></head><body>
 <header>
  <div class="brand"><svg class="mk" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.4" style="width:15px;height:15px"><path d="M22 2v40M2 22h40M7.9 7.9l28.2 28.2M36.1 7.9 7.9 36.1"/></svg><h1>Petri dish</h1><span class="tagbox">colony growth simulator</span></div>
- <nav class="seg" aria-label="表示切替" data-ta="aria-label"><button id="tabT" class="on"><b>01</b><span data-t>トップ</span></button><button id="tabG"><b>02</b><span data-t>ギャラリー</span></button><button id="tabD"><b>03</b><span data-t>シャーレ</span></button><button id="tabP"><b>04</b><span data-t>あなたのシャーレ</span></button></nav>
- <div class="right"><p class="clock" style="margin:0"><span>Local time</span><b id="clock" style="font-weight:500"></b></p><button id="lang" class="lang" aria-label="Switch language">EN</button></div>
+ <nav class="seg" aria-label="表示切替" data-ta="aria-label"><button id="tabT" class="on"><b>01</b><span data-t>今日</span></button><button id="tabP"><b>02</b><span data-t>あなたのシャーレ</span></button><button id="tabD"><b>03</b><span data-t>カスタムシャーレ</span></button><button id="tabG"><b>04</b><span data-t>plate12</span></button></nav>
+ <div class="right"><button id="lang" class="lang" aria-label="Switch language">EN</button></div>
 </header>
 <main>
  <section id="viewT">
   <div class="hero" id="hero">
-   <h2 class="display"><span id="twdEn"></span> <span class="g" id="tdate"></span><br>In culture.</h2>
-   <p class="kick" id="twd"></p>
+   <h2 class="display"><span id="tdate"></span><span class="g">(<span id="twdEn"></span>)</span><br>In culture.</h2>
+   <p class="kick seedx" id="tabout"><b>ABOUT</b><span data-t>名前や誕生日、今日の日付、画像の色をシード値にして、架空のカビが培養皿の中で育っていく様子を描くジェネラティブアートです。</span></p>
    <div class="tstage" id="tstage">
-    <div class="plate float" id="tplate"><canvas id="tc" aria-label="今日の日付から育つシャーレ" data-ta="aria-label"></canvas><span class="tagl" id="ttime"></span><span class="tag" id="tcode"></span></div>
-    <i class="node" id="d1" style="left:84%;top:18%"></i><i class="node" id="d2" style="left:95%;top:62%"></i><i class="node" id="d3" style="left:5%;top:44%"></i><i class="node" id="d4" style="left:14%;top:80%"></i>
+    <div class="plate float" id="tplate"><canvas id="tc" aria-label="今日の日付から育つシャーレ" data-ta="aria-label"></canvas><span class="tagl" id="ttime" hidden></span></div>
+    <div class="tmeta"><span id="twd"></span><span><b>Local time</b> <span id="clock"></span></span></div>
+    <div class="tcodeR"><b>Code</b> <span id="tcode"></span></div>
+    <i class="node" id="d1" style="left:84%;top:18%"></i><i class="node" id="d2" style="left:95%;top:62%"></i><i class="node" id="d3" style="left:5%;top:44%"></i><i class="node" id="d4" style="left:80%;top:79%"></i>
    </div>
    <div class="notes4">
     <div class="note n1" data-node="d1"><span class="lab"><span data-t>周波数</span></span><p id="c1"></p></div>
@@ -197,41 +234,43 @@ form.who .cta{justify-self:start}
     <div class="note n3" data-node="d3"><span class="lab"><span data-t>月齢</span></span><p id="c3"></p></div>
     <div class="note n4" data-node="d4"><span class="lab"><span data-t>胞子</span></span><p id="c4"></p></div>
    </div>
+   <button id="tgo" class="cta tgo"><span data-t>あなたが生まれた日のシャーレを見る</span><i>→</i></button>
    <svg class="leads" id="leads" aria-hidden="true"></svg>
    <span class="plus" style="left:25%;top:34.8%">+</span><span class="plus" style="left:75%;top:34.8%">+</span><span class="plus" style="left:25%;top:69.6%">+</span><span class="plus" style="left:75%;top:69.6%">+</span>
    <div class="win wtick" aria-hidden="true"><div class="wbar"><span>Lab — culture — lab — culture</span><span class="x">×</span></div><div class="ticker"><div class="tk" id="tk"></div></div></div>
   </div>
   <div class="lower">
    <div><p class="say" id="tstate"></p>
-    <div class="notes"><p><span data-t>毎日0時に接種され、1分ごとに1ステップずつ育ちます。1日で1440ステップ。</span></p><p id="tnote2"></p><p><span data-t>12枚のランダムなシャーレはギャラリーに、名前と誕生日から育つシャーレは「あなたのシャーレ」にあります。</span></p></div></div>
+    <div class="notes"><p><span data-t>毎日0時に接種され、1分ごとに1ステップずつ育ちます。1日で1440ステップ。日付が変わるとシード値も変わるので、シャーレの見た目は毎日ちがいます。</span></p><p id="tnote2" hidden></p>
+     <button id="toRules2" class="cta" style="margin-top:12px"><span data-t>法則の解説</span><i>→</i></button></div></div>
    <div class="win"><div class="wbar"><span class="t">Today’s plate</span><span>/01</span></div>
     <div class="wbody"><div class="tprog"><div class="tbar"><i id="tbar"></i></div><p id="tstat" class="mono"></p></div>
      <dl id="tread"></dl>
-     <div class="row end"><button id="tsnap"><span data-t>画像にする</span></button><button id="topen" class="cta"><span data-t>シャーレ画面で開く</span><i>→</i></button></div></div></div>
+     <div class="row end"><button id="tsnap"><span data-t>画像にする</span></button><button id="topen" class="cta"><span data-t>カスタムシャーレで開く</span><i>→</i></button></div></div></div>
   </div>
  </section>
  <section id="viewG" hidden>
+  <p class="intro"><b>Plate 12</b><span data-t>12個のシャーレがランダムに生成されます。気に入ったものを「キープ」して再培養すると残りだけが入れ替わり、自分だけの12個のセットを作れます。画像から色を抽出して生成することもできます。</span></p>
   <div class="win gwin"><div class="wbar"><span class="t">Gallery</span><span><span data-t>plates 12 · タップで拡大して接種</span></span><span class="x">×</span></div>
    <div class="wbody"><div class="tools"><span class="lab"><span data-t>背景</span></span><span class="tools" id="bgs"></span>
     <input type="color" id="bgc" value="#ffffff" aria-label="背景色を選ぶ" data-ta="aria-label"></div>
-    <div class="tools"><label class="btn"><span data-t>画像の色で生成（1〜12枚）</span><input type="file" id="imgf2" accept="image/*" multiple class="vh"></label><button id="imgOff" hidden><span data-t>ランダム色に戻す</span></button><button id="reseed"><span data-t>再培養</span></button><button id="gsave" class="cta"><span data-t>12枚を画像に</span><i>→</i></button></div></div></div>
+    <div class="tools"><label class="btn"><span data-t>画像の色で生成（1〜12枚）</span><input type="file" id="imgf2" accept="image/*" multiple class="vh"></label><button id="imgOff" hidden><span data-t>ランダム色に戻す</span></button><span class="mono kc" id="kcount"></span><button id="kclear" disabled><span data-t>キープを解除</span></button><button id="reseed">再培養</button><button id="gsave" class="cta"><span data-t>画像を保存</span><i>→</i></button></div></div></div>
   <div class="grid" id="grid"></div>
   <div class="ipv" id="gprev" hidden></div>
  </section>
  <section id="viewD" hidden>
+  <p class="intro"><b>Custom plate</b><span data-t>空の培地に菌株を選んで接種し、自由に培養します。菌株ごとの色や培地の色も変えられます。</span></p>
   <div class="dish">
-   <div class="stage"><div class="plate float" id="dstage"><canvas id="dc" aria-label="培養中のシャーレ。タップで接種" data-ta="aria-label"></canvas></div><div class="readout mono" id="ro"></div></div>
+   <div class="stage"><div class="plate float" id="dstage"><canvas id="dc" aria-label="培養中のシャーレ。タップで接種" data-ta="aria-label"></canvas></div><div class="readout mono" id="ro"></div>
+    <div class="stagebar"><div class="row"><button id="dStart" class="on"><span data-t>スタート</span></button><button id="dPause"><span data-t>一時停止</span></button><button id="spd"><span data-t>速度 1×</span></button><button id="newp"><span data-t>ランダムなシャーレ</span></button></div><button id="dClear"><span data-t>空にする</span></button></div></div>
    <div class="ctrl">
-    <div class="win"><div class="wbar"><span class="t">01</span><span>Strain</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>接種する菌株</span></h2><p class="sub2"><span data-t>シャーレをタップで接種、なぞると画線培養</span></p><div class="row" id="strains"></div></div></div>
+    <div class="win"><div class="wbar"><span class="t">01</span><span>Strain</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>接種する菌株</span></h2><p class="sub2"><span data-t>シャーレをタップで接種、なぞると画線培養</span></p><div class="row" id="strains"></div>
+     <div class="tcol"><p class="lab" id="tcolLab"></p><div class="cust"><label><input type="color" id="cs1" value="#ffffff"><span data-t>中心</span></label><label><input type="color" id="cs2" value="#ff6aa0"><span data-t>中間</span></label><label><input type="color" id="cs3" value="#3a1a6a"><span data-t>縁</span></label></div>
+     <div class="grad" id="cgrad"></div><div class="row" style="margin-top:10px"><button id="cuse"><span data-t>パレットの色に戻す</span></button></div></div></div></div>
     <div class="win"><div class="wbar"><span class="t">02</span><span>Culture</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>培養</span></h2><p class="sub2"><span data-t>異なる菌株は阻止帯をつくり、栄養が尽きると成長が止まります</span></p>
-     <div class="row"><button id="play"><span data-t>一時停止</span></button><button id="spd"><span data-t>速度 1×</span></button><button id="newp"><span data-t>新しいシャーレ</span></button><button id="empty"><span data-t>空の培地</span></button><button id="fuse"><span data-t>結実</span></button><button id="ann" class="on"><span data-t>注記</span></button><button id="snap" class="cta"><span data-t>画像にする</span><i>→</i></button></div></div></div>
-    <div class="win"><div class="wbar"><span class="t">03</span><span>Colour</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>カスタムカラー</span></h2><p class="sub2"><span data-t>色を変えると、次に接種する菌株に適用されます</span></p>
-     <div class="cust">
-      <label><input type="color" id="cm1" value="#f2efe8"><span data-t>培地</span></label><label><input type="color" id="cm2" value="#d8d0f0"><span data-t>マーブル</span></label>
-      <label><input type="color" id="cs1" value="#ffffff"><span data-t>菌・中心</span></label><label><input type="color" id="cs2" value="#ff6aa0"><span data-t>菌・中間</span></label><label><input type="color" id="cs3" value="#3a1a6a"><span data-t>菌・縁</span></label>
-     </div>
-     <div class="grad" id="cgrad"></div>
-     <div class="row" style="margin-top:12px"><button id="cuse" aria-pressed="false"><span data-t>カスタム菌色で接種</span></button></div></div></div>
+     <div class="row"><button id="fuse"><span data-t>結実</span></button><button id="ann" class="on"><span data-t>注記</span></button><button id="snap" class="cta"><span data-t>画像にする</span><i>→</i></button></div></div></div>
+    <div class="win"><div class="wbar"><span class="t">03</span><span>Medium colour</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>培地カラー</span></h2><p class="sub2"><span data-t>培地の地の色と、マーブル模様の色を選べます</span></p>
+     <div class="cust"><label><input type="color" id="cm1" value="#f2efe8"><span data-t>培地</span></label><label><input type="color" id="cm2" value="#d8d0f0"><span data-t>マーブル</span></label></div></div></div>
     <div class="win"><div class="wbar"><span class="t">04</span><span>Image</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>画像から色を抽出</span></h2><p class="sub2"><span data-t>写真やイラストの配色でシャーレを生成</span></p>
      <div class="row"><label class="btn"><span data-t>画像を選ぶ</span><input type="file" id="imgf" accept="image/*" class="vh"></label><button id="imgAgain" disabled><span data-t>同じ色で別パターン</span></button><button id="imgCust" disabled><span data-t>カスタムカラーに反映</span></button></div>
      <div class="ipv" id="dprev" hidden></div></div></div>
@@ -239,9 +278,88 @@ form.who .cta{justify-self:start}
    </div>
   </div>
  </section>
+ <section id="viewR" hidden>
+  <p class="intro"><b>Rules</b><span data-t>シャーレがどの入力から、どんな法則で育っているかの解説です。</span></p>
+  <div class="rhead">
+   <h2 class="rtitle">The rules<span class="g">.</span></h2>
+   <button id="rBack"><span data-t>← 戻る</span></button>
+  </div>
+  <div data-lang="ja">
+   <p class="rlead">このサイトのシャーレは、すべて決まった計算から育ちます。偶然に見える揺らぎも、入力から作った<b>シード値</b>で決まっているので、同じ入力からはいつも同じシャーレが生まれます。</p>
+   <div class="rgrid">
+    <div class="win"><div class="wbar"><span class="t">A</span><span>Seed</span><span class="x">×</span></div><div class="wbody"><h3>入力とシード値</h3>
+     <div class="rule"><span class="in">あなたのシャーレ</span><span class="ar">→</span><span class="out">名前 ＋ 生年月日</span><p>名前の文字のハッシュ値と、生年月日（YYYYMMDD）を組み合わせてシード値にします。</p></div>
+     <div class="rule"><span class="in">今日</span><span class="ar">→</span><span class="out">今日の日付 ＋ 漢字の日付</span><p>「十二月三日」のような漢字の日付を名前の代わりに使います。0時に接種し、1分＝1ステップで1日1440ステップ育ちます。</p></div>
+     <div class="rule"><span class="in">plate12</span><span class="ar">→</span><span class="out">ランダムな番号</span><p>開くたびに12個の番号を選び、それぞれをシード値にします。</p></div>
+    </div></div>
+    <div class="win"><div class="wbar"><span class="t">B</span><span>Form</span><span class="x">×</span></div><div class="wbody"><h3>形 ── 胞子と菌糸</h3>
+     <div class="rule"><span class="in">ライフパス数</span><span class="ar">→</span><span class="out">胞子の数</span><p>生年月日の数字を1桁になるまで足した数。11・22・33はそのまま残します（最大33個）。</p></div>
+     <div class="rule"><span class="in">生まれた日の偶数／奇数</span><span class="ar">→</span><span class="out">胞子の配置</span><p>偶数はフラワー・オブ・ライフ（六角格子）の頂点、奇数は星形の頂点に並べます。月×31＋日で全体を回転させます。</p></div>
+     <div class="rule"><span class="in">名前のゲマトリア値</span><span class="ar">→</span><span class="out">菌糸の性格</span><p>アルファベットは a=1…i=9 のくり返し、かな・漢字は文字コードから1〜9に変換して合計し、1桁にします。小さい数ほど真っ直ぐ力強く、大きい数ほど細かく絡み合います（くねり・分岐の頻度・分岐の角度・太さが変わります）。</p></div>
+     <div class="rule"><span class="in">生年月日の8桁</span><span class="ar">→</span><span class="out">胞子ごとの菌株</span><p>YYYYMMDDの数字を1桁ずつ順に胞子へ割り当て、0＝放射菌糸・1＝樹枝状・2＝同心環・3＝遊走線・4＝酵母斑・5＝綿毛（6以降はくり返し）にします。1枚のシャーレに複数の菌株が並びます。胞子が1〜2個のときは、各胞子に2種の菌株が同居します。</p></div>
+     <div class="rule"><span class="in">名前の各文字</span><span class="ar">→</span><span class="out">胞子ごとの質感</span><p>名前の文字を1文字ずつ順に胞子へ割り当て、文字の値で発光・霧・ベルベット・水膜の4つの質感（透け具合、濃さ、胞子の頭、にじみやすさ）から選びます。発光する胞子が多いほど、シャーレ全体がほのかに光ります。</p></div>
+    </div></div>
+    <div class="win"><div class="wbar"><span class="t">C</span><span>Colour</span><span class="x">×</span></div><div class="wbody"><h3>色 ── 4つの色相</h3>
+     <div class="rule"><span class="in">誕生日の色相</span><span class="ar">→</span><span class="out">主になる色</span><p>1年の何日目かを色相環の角度にします。1日ずれると約1°ずれます。</p></div>
+     <div class="rule"><span class="in">誕生周波数</span><span class="ar">→</span><span class="out">2つ目の色</span><p>1900年1月1日からの日数に黄金比をかけた小数部を、174〜963 Hz（ソルフェジオ周波数の範囲）に置きます。その音を2倍ずつオクターブ上げて光の周波数（約400〜790 THz）に入れ、波長（nm）からスペクトルの色にします。</p></div>
+     <div class="rule"><span class="in">曜日の惑星音</span><span class="ar">→</span><span class="out">3つ目の色</span><p>日＝太陽126.22・月＝月210.42・火＝火星144.72・水＝水星141.27・木＝木星183.58・金＝金星221.23・土＝土星147.85 Hz（ハンス・コウストの惑星音）を、同じ方法で色にします。</p></div>
+     <div class="rule"><span class="in">名前の数</span><span class="ar">→</span><span class="out">配色ルール</span><p>1〜9の順に、類似色・補色・分裂補色・トライアド・テトラード・広い類似色・ダブル補色・ペンタード・単色と差し色。誕生日の色相を起点に色を広げます。</p></div>
+     <div class="rule"><span class="in">名前の文字</span><span class="ar">→</span><span class="out">グラデーション</span><p>1文字＝1色。文字ごとの値で上の色相の中から1つを選び、明るさと鮮やかさを決めます。生まれた日の値も混ぜるので、同じ名前でも誕生日が違えば色が入れ替わります。色は人の目に均等に見える色空間（OKLCH）で計算します。</p></div>
+    </div></div>
+    <div class="win"><div class="wbar"><span class="t">D</span><span>Moon &amp; time</span><span class="x">×</span></div><div class="wbody"><h3>湿度・輪郭・熟成</h3>
+     <div class="rule"><span class="in">生まれた日の月齢</span><span class="ar">→</span><span class="out">湿度と輪郭</span><p>新月に近いほど湿度が高く、色素がよくにじみ、色の境目がやわらかく、培地は夜のように暗くなります。満月に近いほど輪郭が光り、培地は明るく鮮やかになります。</p></div>
+     <div class="rule"><span class="in">生後日数</span><span class="ar">→</span><span class="out">培養ステップ数</span><p>450＋日数×0.13（上限4200）。長く生きた人ほど、長い時間をかけて培養されます。</p></div>
+     <div class="rule"><span class="in">15年ごと</span><span class="ar">→</span><span class="out">来訪者のコロニー</span><p>15歳、30歳、45歳…と、その年齢に当たる成長の途中で、別の菌株の小さなコロニーが1つずつ現れます。人生の節目に訪れた出来事や出会いの見立てです。</p></div>
+     <div class="rule"><span class="in">年齢</span><span class="ar">→</span><span class="out">胞子の頭の密度</span><p>熟成が進むにつれ、菌糸の上に白い胞子の頭が少しずつ増えていきます。年を重ねるほど、シャーレ全体が細かな粒に覆われます。</p></div>
+     <div class="rule"><span class="in">菌糸どうしの出会い</span><span class="ar">→</span><span class="out">結実（光の粒）</span><p>違う胞子から伸びた菌糸がぶつかった場所に、小さな光の粒が生まれます。</p></div>
+    </div></div>
+    <div class="win rwide"><div class="wbar"><span class="t">E</span><span>Growth</span><span class="x">×</span></div><div class="wbody"><h3>すべてのシャーレに共通する育ち方</h3>
+     <p class="rtext">菌糸の先端が1歩ずつ進み、ときどき枝分かれします。通った場所の栄養を使い、栄養が尽きると止まります。別のコロニーに近づくと手前で止まり、すき間（阻止帯）ができます。コロニーが出す色素は寒天に少しずつにじみ、厚く積もった菌体には光と影が付きます。菌株は6種類（放射菌糸・樹枝状・同心環・遊走線・酵母斑・綿毛）で、進む速さ・曲がりやすさ・分岐のしかたが違います。</p>
+     <p class="rnote">数秘術・ソルフェジオ周波数・惑星音、そして音から光への変換は、作品としての見立てです。科学的な対応を主張するものではありません。あなたの実際の値は「シャーレの成り立ち」で確認できます。</p>
+    </div></div>
+   </div>
+  </div>
+  <div data-lang="en">
+   <p class="rlead">Every plate on this site grows from fixed calculations. Even the randomness is decided by a <b>seed</b> made from the inputs, so the same inputs always grow the same plate.</p>
+   <div class="rgrid">
+    <div class="win"><div class="wbar"><span class="t">A</span><span>Seed</span><span class="x">×</span></div><div class="wbody"><h3>Inputs and seed</h3>
+     <div class="rule"><span class="in">Your plate</span><span class="ar">→</span><span class="out">name + date of birth</span><p>A hash of the name’s characters is combined with the birth date (YYYYMMDD) to form the seed.</p></div>
+     <div class="rule"><span class="in">Today</span><span class="ar">→</span><span class="out">today’s date + kanji date</span><p>The date written in kanji (e.g. 十二月三日) stands in for a name. Inoculated at 00:00, it grows one step per minute, 1440 steps a day.</p></div>
+     <div class="rule"><span class="in">Plate 12</span><span class="ar">→</span><span class="out">random numbers</span><p>Each visit picks twelve numbers and uses each as a seed.</p></div>
+    </div></div>
+    <div class="win"><div class="wbar"><span class="t">B</span><span>Form</span><span class="x">×</span></div><div class="wbody"><h3>Form — spores and hyphae</h3>
+     <div class="rule"><span class="in">Life path number</span><span class="ar">→</span><span class="out">number of spores</span><p>The digits of the birth date summed down to one digit; 11, 22 and 33 are kept (up to 33 spores).</p></div>
+     <div class="rule"><span class="in">Even / odd birth day</span><span class="ar">→</span><span class="out">spore layout</span><p>Even days use the vertices of a Flower of Life (hex lattice), odd days a star. The whole layout is rotated by month × 31 + day.</p></div>
+     <div class="rule"><span class="in">Name gematria</span><span class="ar">→</span><span class="out">character of the hyphae</span><p>Letters count a=1…i=9 repeating; kana and kanji are mapped to 1–9 from their character codes; the total is reduced to one digit. Low numbers grow straight and strong, high numbers fine and tangled (wander, branching rate, branch angle and thickness change).</p></div>
+     <div class="rule"><span class="in">The 8 digits of the birth date</span><span class="ar">→</span><span class="out">a strain per spore</span><p>The digits of YYYYMMDD are handed to the spores in turn: 0 = radial hyphae, 1 = dendritic, 2 = concentric rings, 3 = swarm lines, 4 = yeast spots, 5 = cotton (6 and up wrap around). One plate holds several strains. With only one or two spores, each spore hosts two strains.</p></div>
+     <div class="rule"><span class="in">Each letter of the name</span><span class="ar">→</span><span class="out">a texture per spore</span><p>The letters are handed to the spores in turn, and each letter’s value picks one of four textures — luminous, mist, velvet or water film (translucency, density, spore heads and bleed). The more luminous spores, the more the whole plate glows.</p></div>
+    </div></div>
+    <div class="win"><div class="wbar"><span class="t">C</span><span>Colour</span><span class="x">×</span></div><div class="wbody"><h3>Colour — four hues</h3>
+     <div class="rule"><span class="in">Birthday hue</span><span class="ar">→</span><span class="out">main colour</span><p>The day of the year becomes an angle on the colour wheel; one day shifts it by about 1°.</p></div>
+     <div class="rule"><span class="in">Birth frequency</span><span class="ar">→</span><span class="out">second colour</span><p>The days since 1 January 1900, times the golden ratio, give a fraction placed between 174 and 963 Hz (the Solfeggio range). That tone is raised octave by octave into light (about 400–790 THz), and its wavelength (nm) picks a spectral hue.</p></div>
+     <div class="rule"><span class="in">Planetary tone of the weekday</span><span class="ar">→</span><span class="out">third colour</span><p>Sun 126.22 · Moon 210.42 · Mars 144.72 · Mercury 141.27 · Jupiter 183.58 · Venus 221.23 · Saturn 147.85 Hz (Hans Cousto’s planetary tones), turned into colour the same way.</p></div>
+     <div class="rule"><span class="in">Name number</span><span class="ar">→</span><span class="out">harmony rule</span><p>1–9 map to analogous, complementary, split complementary, triad, tetrad, wide analogous, double complementary, pentad and mono + accent, spread from the birthday hue.</p></div>
+     <div class="rule"><span class="in">Letters of the name</span><span class="ar">→</span><span class="out">gradient</span><p>One letter, one colour. Each letter’s value picks one of the hues above and sets its lightness and chroma. The birth date is mixed in, so the same name reshuffles its colours on a different birthday. Colours are computed in OKLCH, a perceptually even colour space.</p></div>
+    </div></div>
+    <div class="win"><div class="wbar"><span class="t">D</span><span>Moon &amp; time</span><span class="x">×</span></div><div class="wbody"><h3>Humidity, edges, maturation</h3>
+     <div class="rule"><span class="in">Moon age at birth</span><span class="ar">→</span><span class="out">humidity and edges</span><p>Near new moon the plate is humid: pigments bleed further, colour bands soften and the medium turns night-dark. Near full moon the edges glow and the medium is bright and vivid.</p></div>
+     <div class="rule"><span class="in">Days alive</span><span class="ar">→</span><span class="out">culture steps</span><p>450 + days × 0.13 (up to 4200). The longer you have lived, the longer the plate is cultured.</p></div>
+     <div class="rule"><span class="in">Every 15 years</span><span class="ar">→</span><span class="out">visitor colonies</span><p>At 15, 30, 45… a small colony of another strain appears at the matching moment of growth — a stand-in for the people and events that arrived at each milestone.</p></div>
+     <div class="rule"><span class="in">Age</span><span class="ar">→</span><span class="out">density of spore heads</span><p>As the plate matures, white spore heads gather on the hyphae. The more years, the more finely the plate is dusted with them.</p></div>
+     <div class="rule"><span class="in">Hyphae meeting</span><span class="ar">→</span><span class="out">fusion (specks of light)</span><p>Where hyphae from different spores collide, a small speck of light appears.</p></div>
+    </div></div>
+    <div class="win rwide"><div class="wbar"><span class="t">E</span><span>Growth</span><span class="x">×</span></div><div class="wbody"><h3>How every plate grows</h3>
+     <p class="rtext">Each hyphal tip advances one step at a time and sometimes branches. It uses up the nutrients where it passes and stops when they run out. Near another colony it halts, leaving a gap (an inhibition zone). Pigments seep slowly into the agar, and thick growth catches light and shadow. There are six strains — radial hyphae, dendritic, concentric rings, swarm lines, yeast spots and cotton — each with its own speed, curl and way of branching.</p>
+     <p class="rnote">Numerology, Solfeggio frequencies, planetary tones and the sound-to-light conversion are artistic conceits, not claims of scientific correspondence. Your own values are listed under “How this plate was made”.</p>
+    </div></div>
+   </div>
+  </div>
+ </section>
  <section id="viewP" hidden>
+  <p class="intro"><b>Your plate</b><span data-t>名前と生年月日をシード値にして、あなただけのシャーレを育てます。カードにして保存・シェアできます。</span></p>
   <div class="dish">
-   <div class="stage"><div class="plate float" id="pstage"><canvas id="pc" aria-label="あなたのシャーレ" data-ta="aria-label"></canvas><span class="tag" id="pcode"></span></div><div class="readout mono" id="pro"></div><p class="msg" id="pmsg"></p></div>
+   <div class="stage"><div class="plate float" id="pstage"><canvas id="pc" aria-label="あなたのシャーレ" data-ta="aria-label"></canvas><span class="tag" id="pcode"></span></div><div class="readout mono" id="pro"></div>
+    <div class="stagebar"><div class="row"><button id="pplay"><span data-t>一時停止</span></button><button id="pspd"><span data-t>速度 2×</span></button></div><button id="prestart"><span data-t>はじめから</span></button></div><p class="msg" id="pmsg"></p></div>
    <div class="ctrl">
     <div class="win"><div class="wbar"><span class="t">01</span><span>Seed</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>名前と誕生日</span></h2><p class="sub2"><span data-t>入力例はサンプルです。同じ名前と誕生日からは、いつも同じシャーレが育ちます</span></p>
      <form class="who" id="who">
@@ -249,12 +367,11 @@ form.who .cta{justify-self:start}
       <label class="field"><i><span data-t>誕</span></i><span><small><span data-t>生年月日</span></small><input type="date" id="pdate" value="1995-12-02" min="1900-01-01"></span></label>
       <button type="submit" class="cta"><span data-t>このシードで培養する</span><i>→</i></button>
      </form></div></div>
-    <div class="win"><div class="wbar"><span class="t">02</span><span>Culture</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>培養</span></h2><div class="row" style="margin-top:10px"><button id="pplay"><span data-t>一時停止</span></button><button id="pspd"><span data-t>速度 2×</span></button><button id="prestart"><span data-t>はじめから</span></button></div></div></div>
-    <div class="win"><div class="wbar"><span class="t">03</span><span>Share</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>シェア用カード</span></h2><p class="sub2"><span data-t>生年を隠すと、生年が推測できる生後日数も一緒に隠れます</span></p>
+    <div class="win"><div class="wbar"><span class="t">02</span><span>Share</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>シェア用カード</span></h2><p class="sub2"><span data-t>生年を隠すと、生年が推測できる生後日数も一緒に隠れます</span></p>
      <div class="row"><label class="chk"><input type="checkbox" id="oName" checked><span data-t>名前</span></label><label class="chk"><input type="checkbox" id="oYear" checked><span data-t>生年</span></label><label class="chk"><input type="checkbox" id="oDays" checked><span data-t>生後日数</span></label></div>
      <div class="row" style="margin-top:6px"><button id="cLight" class="on" aria-pressed="true"><span data-t>白いカード</span></button><button id="cDark" aria-pressed="false"><span data-t>黒いカード</span></button></div>
      <div class="row" style="margin-top:6px"><button id="pdish"><span data-t>シャーレだけ保存</span></button><button id="psnap" class="cta"><span data-t>カードを保存</span><i>→</i></button></div></div></div>
-    <div class="win"><div class="wbar"><span class="t">04</span><span>Notes</span><span class="x">×</span></div><div class="wbody"><h2><span data-t>シャーレの成り立ち</span></h2><dl id="reading" style="margin-top:8px"></dl></div></div>
+    <div class="win"><div class="wbar"><span class="t">03</span><span>Notes</span><span class="x">×</span></div><div class="wbody"><div class="hrow"><h2><span data-t>シャーレの成り立ち</span></h2><button id="toRules" class="cta"><span data-t>法則の解説</span><i>→</i></button></div><dl id="reading" style="margin-top:8px"></dl></div></div>
    </div>
   </div>
  </section>
@@ -364,6 +481,10 @@ class Sim{
     this.wf[i]=(w1[i]-.5)*2;const e=Math.max(0,(d-.84)/.16);this.rim[i]=1-.25*e*e;}}
   this.setMedia(this.pal.m);
   this.tips=[];this.cols=[];this.t=0;this.idle=0;this.pg=false;this.sparks=[];this.gw=Math.ceil(W/9);this.sg=new Uint8Array(this.gw*this.gw);
+  this.events=[];this.dots=[];this.dotN=0;this.mature=g.mature||null;
+  if(this.mature&&this.T){const Y=this.mature.years,K=Math.floor(Y/15);this.mr=rnd((g.seed^0x51f7)>>>0);
+   for(let k=1;k<=K;k++)this.events.push({t:Math.round(this.T*Math.min(.88,15*k/Y)),k});
+   this.dotN=Math.round(Y*26*.2*(W/300)**2);this.dotStart=Math.round(this.T*.35);}
   for(const k of g.cols){const col=this.newCol(k.t,k.o);
    if(k.streak)for(const[x,y]of k.streak)this.seed(col,x*W,y*W,2);else this.seed(col,k.x*W,k.y*W,k.n||TYPES[k.t].seed,k.a0);}
  }
@@ -412,10 +533,10 @@ class Sim{
  nAt(x,y){const W=this.W,xi=x|0,yi=y|0;if(xi<0||yi<0||xi>=W||yi>=W)return 0;return this.nut[yi*W+xi];}
  spark(x,y,a){const k=((y/9)|0)*this.gw+((x/9)|0);if(this.sg[k]||this.sparks.length>=280)return;this.sg[k]=1;this.sparks.push({x,y,t:this.t,a});}
  step(){
-  const W=this.W,s=this.s,r=this.rng,own=this.own,dens=this.dens,P=this.P,L=this.LUTS,R2=(this.R-2)**2,out=[];
+  const W=this.W,s=this.s,gs=s<1?1:s,r=this.rng,own=this.own,dens=this.dens,P=this.P,L=this.LUTS,R2=(this.R-2)**2,out=[];
   this.t++;
   for(const p of this.tips){
-   const c=p.c,T=c.T,n=this.nAt(p.x+Math.cos(p.a)*T.gap*s,p.y+Math.sin(p.a)*T.gap*s);
+   const c=p.c,T=c.T,n=this.nAt(p.x+Math.cos(p.a)*T.gap*gs,p.y+Math.sin(p.a)*T.gap*gs);
    let die=n<.03,nx=0,ny=0,a=p.a;
    if(!die){
     const v=T.sp*s*(.3+.7*n),u=v/s;
@@ -428,10 +549,10 @@ class Sim{
     const ca=Math.cos(a),sa=Math.sin(a);nx=p.x+ca*v;ny=p.y+sa*v;
     let dx=nx-this.cx,dy=ny-this.cy;if(dx*dx+dy*dy>R2)die=1;
     if(!die&&c.rmax){dx=nx-p.ox;dy=ny-p.oy;if(dx*dx+dy*dy>c.rmax*c.rmax)die=1;}
-    if(!die){const lx=(nx+ca*T.gap*s)|0,ly=(ny+sa*T.gap*s)|0;
+    if(!die){const lx=(nx+ca*T.gap*gs)|0,ly=(ny+sa*T.gap*gs)|0;
      if(lx>=0&&ly>=0&&lx<W&&ly<W){const li=ly*W+lx,o=own[li];
-      if(o){if(o!==c.id){if(dens[li]>.2){die=1;if(this.fuse)this.spark(nx,ny,c.id);}}else if(dens[li]>T.self)die=1;}}}
-    if(!die&&T.lat){for(const da of[-.7,.7]){const qx=(nx+Math.cos(a+da)*T.gap*s)|0,qy=(ny+Math.sin(a+da)*T.gap*s)|0;
+      if(o){if(o!==c.id){if(!T.ign&&dens[li]>.2){die=1;if(this.fuse)this.spark(nx,ny,c.id);}}else if(dens[li]>T.self)die=1;}}}
+    if(!die&&T.lat){for(const da of[-.7,.7]){const qx=(nx+Math.cos(a+da)*T.gap*gs)|0,qy=(ny+Math.sin(a+da)*T.gap*gs)|0;
      if(qx>=0&&qy>=0&&qx<W&&qy<W){const qi=qy*W+qx;if(own[qi]===c.id&&dens[qi]>T.self)die=1;}}}
     if(!die){
      p.x=nx;p.y=ny;p.a=a;p.age++;const t=this.tv(c,p),w=T.dep*u*(.6+.4*n);
@@ -446,8 +567,24 @@ class Sim{
    if(c.knob&&p.age>30&&r()<.45)this.dep(p.x,p.y,Math.max(1,Math.round(1.3*s)),1.2,c.id,c.kt);
   }
   for(const c of this.cols)c.n=0;for(const p of out)p.c.n++;
-  this.tips=out;if(this.T&&this.t>=this.T)this.tips=[];
-  if(this.tips.length)this.idle=0;else this.idle++;
+  this.tips=out;
+  while(this.events.length&&this.t>=this.events[0].t)this.visitor(this.events.shift().k);
+  if(this.dotN&&this.t>=this.dotStart)this.sporulate();
+  if(this.T&&this.t>=this.T)this.tips=this.tips.filter(p=>p.c.vis&&this.t<this.T+320);
+  if(this.tips.length||(this.mature&&this.t<this.T))this.idle=0;else this.idle++;
+ }
+ visitor(k){
+  const r=this.mr,W=this.W,pal=this.pal.c,an=r()*TAU,rr=.08+r()*.28,x=W/2+Math.cos(an)*rr*W,y=W/2+Math.sin(an)*rr*W,t=['ri','co','ye','de','ri'][(k-1)%5],R0=W*(.07+r()*.04);
+  for(let yy=Math.max(0,(y-R0*1.3)|0);yy<Math.min(W,y+R0*1.3);yy++)for(let xx=Math.max(0,(x-R0*1.3)|0);xx<Math.min(W,x+R0*1.3);xx++){const dx=xx-x,dy=yy-y;
+   if(dx*dx+dy*dy<(R0*1.25)**2){const i=yy*W+xx;this.dens[i]*=.08;this.own[i]=0;this.nut[i]=.95;}}
+  const COOL=[['#ffffff','#bfe6ff','#3f8fd8','#142a6b'],['#f2fffb','#9fe8d8','#1f9c9a','#0b3b4a'],['#f4f0ff','#c3b5ff','#6b5bd6','#23185e'],['#eefaff','#8fd0e8','#2c6f9e','#0d1f3a'],['#ffffff','#b8f0ff','#4cc3e0','#10406a']],pick=COOL[(k-1+((r()*COOL.length)|0))%COOL.length].map(hx);
+  const col=this.newCol(t,{stops:pick,op:1,rmax:R0/W,over:{ign:1,sp:TYPES[t].sp*1.6},pg:.5,sh:.3});
+  if(!col)return;col.vis=true;this.seed(col,x,y,16);
+ }
+ sporulate(){
+  const W=this.W,r=this.mr,goal=Math.round(this.dotN*Math.min(1,(this.t-this.dotStart)/Math.max(1,this.T-this.dotStart)));let tries=0;
+  while(this.dots.length<goal&&tries++<400){const x=3+r()*(W-6),y=3+r()*(W-6),i=(y|0)*W+(x|0);if(!this.own[i]||this.dens[i]<.4)continue;
+   this.dots.push([x,y,(1.3+r()*r()*2.4)*this.s]);}
  }
  diffuse(){
   if(!this.pg)return;const W=this.W,D=.08+.13*this.hum,m=this.mask;let t=this.tmp;
@@ -469,6 +606,10 @@ class Sim{
    let h1=de[i-1],h2=de[i+1],h3=de[i-W],h4=de[i+W];h1=h1>2?2:h1;h2=h2>2?2:h2;h3=h3>2?2:h3;h4=h4>2?2:h4;
    const gx=h1-h2,gy=h3-h4,gr=gx+gy,sh=(1+gr*.16)*rim[i],sp=gr>.7?(gr-.7)*45:0,e=dv<1.4?eg*((gx<0?-gx:gx)+(gy<0?-gy:gy)):0;
    d[o]=r*sh+sp+e;d[o+1]=g*sh+sp+e;d[o+2]=b*sh+sp+e;d[o+3]=255;}
+  for(const[x,y,R]of this.dots){const e=Math.ceil(R+2),cx=x|0,cy=y|0;
+   for(let yy=-e;yy<=e;yy++)for(let xx=-e;xx<=e;xx++){const j=(cy+yy)*W+cx+xx;if(j<0||j>=N||!mk[j])continue;const q=Math.hypot(xx,yy),o=j<<2;
+    if(q<R){const hl=(xx+yy<-R*.4)?1:.84,a=q>R-.8?(R-q)/.8:1;d[o]+=(255*hl-d[o])*a;d[o+1]+=(252*hl-d[o+1])*a;d[o+2]+=(244*hl-d[o+2])*a;}
+    else if(q<R+1.5&&xx+yy>0){d[o]*=.66;d[o+1]*=.66;d[o+2]*=.66;}}}
  }
 }
 /* ---- personal plate: name + birthday ---- */
@@ -548,54 +689,72 @@ function reading(name,ds,now){
  const dn=Math.round((Date.UTC(Y,M-1,D)-Date.UTC(1900,0,1))/864e5);
  return{Y,M,D,lp,gs,nn,ch,sign:z[2],el:z[3],age,full,ph,days,steps,layout:D%2===0?'flower':'star',doy,ylen,wd,dn};
 }
+const TEXS=[{k:'lum',op:.8,dm:.2,knob:true,pg:.9},{k:'mist',op:.5,dm:.1,knob:true,pg:.6},{k:'velvet',op:1,dm:.55,knob:false,pg:.5},{k:'film',op:.92,dm:.4,knob:false,pg:.8}];
+const TEXN={lum:['発光','Luminous'],mist:['霧','Mist'],velvet:['ベルベット','Velvet'],film:['水膜','Water film']};
 function personal(name,R){
- const seed=(hashStr(name.normalize('NFKC'))^(R.Y*10000+R.M*100+R.D))>>>0,E=ELEM[R.el],S=scheme(name,R),c=R.ch;
- const t=E.types[c<.5?0:1],B=TYPES[t],hum=1-R.full,n=Math.min(R.lp,33),rot=((R.M*31+R.D)%360)/360*TAU;
- const over={wa:B.wa*(.45+1.9*c),br:B.br*(.6+1.6*c),ba:B.ba*(.7+.8*c),sp:B.sp*(1.25-.5*c),dep:B.dep*(1.25-.5*c)};
- if(c>.65&&t==='hy')over.fuzz=1.2;
+ const seed=(hashStr(name.normalize('NFKC'))^(R.Y*10000+R.M*100+R.D))>>>0,S=scheme(name,R),c=R.ch;
+ const hum=1-R.full,n=Math.min(R.lp,33),rot=((R.M*31+R.D)%360)/360*TAU;
+ const dig=(''+R.Y+String(R.M).padStart(2,'0')+String(R.D).padStart(2,'0')).split('').map(Number);
+ const chars=[...name.normalize('NFKC').replace(/\s/g,'')],cv=chars.length?chars.map(ch=>chash(ch.toLowerCase(),0)):[.37];
  let pts=[];
  if(n===1)pts=[[0,0]];
  else if(R.layout==='flower'){const rings=n<=7?1:n<=19?2:3,a=.3/rings,L=[];
   for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const x=(i+j/2)*a,y=j*Math.sqrt(3)/2*a;L.push([x,y,Math.hypot(x,y),Math.atan2(y,x)]);}
   L.sort((p,q)=>p[2]-q[2]+1e-6*(p[3]-q[3]));pts=L.slice(0,n);}
  else{for(let i=0;i<n;i++){const an=i/n*TAU,rr=n<=6?.24:(i%2?.13:.29);pts.push([Math.cos(an)*rr,Math.sin(an)*rr]);}}
- const each=Math.max(4,Math.round(B.seed*5/(n+4)));
- const cols=pts.map((p,i)=>{const k=i%S.stops.length,st=S.stops.slice(k).concat(S.stops.slice(0,k));const x=p[0]*Math.cos(rot)-p[1]*Math.sin(rot),y=p[0]*Math.sin(rot)+p[1]*Math.cos(rot);
-  return{t,x:.5+x,y:.5+y,n:each,a0:Math.atan2(y,x),o:{stops:st,op:E.op,dm:E.dm,over,knob:E.knob,sh:.1+.38*hum,pg:E.pg,rmax:0,tm:t==='ri',sc:.08+.06*c}};});
- const bubbles=[];if(R.el==='water'){const r=rnd(seed);for(let i=0;i<9;i++){const b=r()*TAU,d=.39+r()*.07;bubbles.push([.5+Math.cos(b)*d,.5+Math.sin(b)*d,.006+r()*.02]);}}
- return{scheme:S,seed,palObj:{m:S.media,c:S.stops,p:S.pig},pat:R.layout,cols,hum,glow:E.glow*(R.full<.5?1:.4),fuse:true,T:R.steps,bubbles,type:t};
+ const mk=(t,tx,x,y,i,cnt)=>{const B=TYPES[t],k=i%S.stops.length,st=S.stops.slice(k).concat(S.stops.slice(0,k));
+  const over={wa:B.wa*(.45+1.9*c),br:B.br*(.6+1.6*c),ba:B.ba*(.7+.8*c),sp:B.sp*(1.25-.5*c),dep:B.dep*(1.25-.5*c)};if(c>.65&&t==='hy')over.fuzz=1.2;
+  return{t,tex:tx.k,x:.5+x,y:.5+y,n:Math.max(4,Math.round(B.seed*5/(cnt+4))),a0:Math.atan2(y,x),o:{stops:st,op:tx.op,dm:tx.dm,over,knob:tx.knob,sh:.1+.38*hum,pg:tx.pg,rmax:0,tm:t==='ri',sc:.08+.06*c}};};
+ const cols=[],cnt=n<=2?n*2:n;
+ pts.forEach((p,i)=>{const x=p[0]*Math.cos(rot)-p[1]*Math.sin(rot),y=p[0]*Math.sin(rot)+p[1]*Math.cos(rot);
+  const t=TKEYS[(dig[i%8]+Math.floor(i/8))%6],tx=TEXS[Math.floor(cv[i%cv.length]*4)%4];
+  if(n<=2){const t2=TKEYS[(dig[(i+4)%8]+1+TKEYS.indexOf(t))%6]===t?TKEYS[(TKEYS.indexOf(t)+3)%6]:TKEYS[(dig[(i+4)%8]+1+TKEYS.indexOf(t))%6],tx2=TEXS[(TEXS.indexOf(tx)+1+Math.floor(cv[(i+1)%cv.length]*3))%4],d=.05;
+   cols.push(mk(t,tx,x-d,y,i,cnt),mk(t2,tx2,x+d,y+d*.4,i+1,cnt));}
+  else cols.push(mk(t,tx,x,y,i,cnt));});
+ const lum=cols.filter(q=>q.tex==='lum').length/cols.length;
+ const bubbles=[];if(cols.some(q=>q.tex==='film')){const r=rnd(seed);for(let i=0;i<9;i++){const b=r()*TAU,d=.39+r()*.07;bubbles.push([.5+Math.cos(b)*d,.5+Math.sin(b)*d,.006+r()*.02]);}}
+ return{scheme:S,seed,palObj:{m:S.media,c:S.stops,p:S.pig},pat:R.layout,cols,hum,glow:lum*.9*(R.full<.5?1:.45),fuse:true,T:R.steps,bubbles,mature:{years:R.days/365.25,days:R.days},
+  types:[...new Set(cols.map(q=>q.t))],texes:[...new Set(cols.map(q=>q.tex))],type:cols[0].t};
 }
 
 const $=id=>document.getElementById(id),root=document.documentElement;
 let LANG='en';try{LANG=localStorage.getItem('petri-lang2')||'en';}catch(e){}
 const L=(ja,en)=>LANG==='en'?en:ja;
-const EN={'表示切替':'View','トップ':'Today','ギャラリー':'Gallery','シャーレ':'Dish','あなたのシャーレ':'Your plate',
- '今日の日付から育つシャーレ':'A dish growing from today’s date','画像にする':'Save image','シャーレ画面で開く':'Open in Dish',
+const EN={'表示切替':'View','トップ':'Today','ギャラリー':'Gallery','シャーレ':'Plate','あなたのシャーレ':'Your plate',
+ '今日の日付から育つシャーレ':'A plate growing from today’s date','画像にする':'Save image','シャーレ画面で開く':'Open in Custom plate','カスタムシャーレで開く':'Open in Custom plate',
  '毎日0時に接種され、1分ごとに1ステップずつ育ちます。12枚のランダムなシャーレは「ギャラリー」にあります。':'Inoculated at midnight every day, it grows one step per minute. Twelve random plates live in Gallery.',
- 'plates 12 · タップで拡大して接種':'plates 12 · tap to open and inoculate','背景':'Background','背景色を選ぶ':'Pick a background colour',
+ 'plates 12 · タップで拡大して接種':'plates 12 · tap to open and inoculate','キープを解除':'Clear keeps','背景':'Background','背景色を選ぶ':'Pick a background colour',
  '画像の色で生成':'Colours from image','画像の色で生成（1〜12枚）':'Colours from 1–12 images','ランダム色に戻す':'Back to random colours','再培養':'Re-culture','12枚を画像に':'Save all 12',
- '培養中のシャーレ。タップで接種':'Growing dish. Tap to inoculate','接種する菌株':'Strain to inoculate','シャーレをタップで接種、なぞると画線培養':'Tap the dish to inoculate, drag to streak',
+ '培養中のシャーレ。タップで接種':'Growing plate. Tap to inoculate','接種する菌株':'Strain to inoculate','シャーレをタップで接種、なぞると画線培養':'Tap the plate to inoculate, drag to streak',
  '培養':'Culture','異なる菌株は阻止帯をつくり、栄養が尽きると成長が止まります':'Different strains form inhibition zones; growth stops when nutrients run out',
- '一時停止':'Pause','速度 1×':'Speed 1×','速度 2×':'Speed 2×','新しいシャーレ':'New dish','空の培地':'Empty medium','結実':'Fusion','注記':'Notes',
+ '一時停止':'Pause','速度 1×':'Speed 1×','速度 2×':'Speed 2×','新しいシャーレ':'New plate','空の培地':'Empty medium','結実':'Fusion','注記':'Notes',
  'カスタムカラー':'Custom colours','色を変えると、次に接種する菌株に適用されます':'Changes apply to the next strain you inoculate',
  '培地':'Medium','マーブル':'Marble','菌・中心':'Core','菌・中間':'Middle','菌・縁':'Edge','カスタム菌色で接種':'Inoculate with custom colours',
- '画像から色を抽出':'Colours from an image','写真やイラストの配色でシャーレを生成':'Grow a dish from the palette of a photo or illustration',
+ '画像から色を抽出':'Colours from an image','写真やイラストの配色でシャーレを生成':'Grow a plate from the palette of a photo or illustration',
  '画像を選ぶ':'Choose image','同じ色で別パターン':'Same colours, new pattern','カスタムカラーに反映':'Use as custom colours',
  '培地プリセット':'Medium presets','色素は寒天ににじみ、半透明のコロニーは下の培地と影を透かします':'Pigments bleed into the agar; translucent colonies show the medium and shadows beneath',
- '名前と誕生日':'Name and birthday','入力例はサンプルです。同じ名前と誕生日からは、いつも同じシャーレが育ちます':'The values shown are a sample. The same name and birthday always grow the same dish',
+ '名前と誕生日':'Name and birthday','入力例はサンプルです。同じ名前と誕生日からは、いつも同じシャーレが育ちます':'The values shown are a sample. The same name and birthday always grow the same plate',
  '名':'Aa','名前':'Name','誕':'✶','生年月日':'Date of birth','このシードで培養する':'Grow from this seed','はじめから':'Restart',
  'シェア用カード':'Share card','生年を隠すと、生年が推測できる生後日数も一緒に隠れます':'Hiding the birth year also hides the day count, which would reveal it',
- '生年':'Birth year','生後日数':'Days alive','白いカード':'White card','黒いカード':'Black card','シャーレだけ保存':'Save dish only','カードを保存':'Save card',
- 'シャーレの成り立ち':'How this dish was made','保存用の画像':'Image to save','画像を長押し（右クリック）で保存できます':'Long-press (or right-click) the image to save it',
- '閉じる':'Close','周波数':'Frequency','惑星音':'Planetary tone','月齢':'Moon','胞子':'Spores',
- '毎日0時に接種され、1分ごとに1ステップずつ育ちます。1日で1440ステップ。':'Inoculated at 00:00 every day. One step per minute, 1440 steps a day.',
- '12枚のランダムなシャーレはギャラリーに、名前と誕生日から育つシャーレは「あなたのシャーレ」にあります。':'Twelve random plates live in Gallery; a plate grown from your name and birthday lives in Your plate.','画像を保存':'Save image','培養中のシャーレ':'Growing dish'};
+ '生年':'Birth year','生後日数':'Days alive','白いカード':'White card','黒いカード':'Black card','シャーレだけ保存':'Save plate only','カードを保存':'Save card',
+ 'シャーレの成り立ち':'How this plate was made','保存用の画像':'Image to save','画像を長押し（右クリック）で保存できます':'Long-press (or right-click) the image to save it',
+ '閉じる':'Close','法則の解説':'The rules','← あなたのシャーレに戻る':'← Back to Your plate','← 戻る':'← Back','シャーレがどの入力から、どんな法則で育っているかの解説です。':'How each plate grows: which inputs it uses, and what each one controls.','今日':'Today','カスタムシャーレ':'Custom plate','plate12':'Plate 12','スタート':'Start','空にする':'Clear','ランダムなシャーレ':'Random plate',
+ '中心':'Core','中間':'Middle','縁':'Edge','パレットの色に戻す':'Back to palette colours','培地カラー':'Medium colour','培地の地の色と、マーブル模様の色を選べます':'Choose the base colour of the agar and the colour of its marbling',
+ 'あなたが生まれた日のシャーレを見る':'See the plate from the day you were born',
+ '今日の日付をシード値にして生まれるシャーレです。毎日0時に接種され、1分ごとに1ステップずつ、1日かけて育ちます。':'A plate seeded by today’s date. Inoculated at midnight, it grows one step per minute over the day.',
+ '12個のシャーレがランダムに生成されます。気に入ったものを「キープ」して再培養すると残りだけが入れ替わり、自分だけの12個のセットを作れます。画像から色を抽出して生成することもできます。':'Twelve plates are generated at random. Keep the ones you like and reroll: only the rest are replaced, so you can build your own set of twelve. You can also grow them from colours extracted from images.',
+ '空の培地に菌株を選んで接種し、自由に培養します。菌株ごとの色や培地の色も変えられます。':'Start from an empty medium, pick strains and inoculate freely. Colours can be set per strain and for the medium.',
+ '名前と生年月日をシード値にして、あなただけのシャーレを育てます。カードにして保存・シェアできます。':'Your name and date of birth become the seed for a plate that is yours alone. Save it as a card to share.','周波数':'Frequency','惑星音':'Planetary tone','月齢':'Moon','胞子':'Spores',
+ '名前や誕生日、今日の日付、画像の色をシード値にして、架空のカビが培養皿の中で育っていく様子を描くジェネラティブアートです。':'A generative-art simulator: names, birthdays, today’s date and image colours become seeds for imaginary moulds growing in a petri dish.',
+'毎日0時に接種され、1分ごとに1ステップずつ育ちます。1日で1440ステップ。日付が変わるとシード値も変わるので、シャーレの見た目は毎日ちがいます。':'Inoculated at 00:00 every day. One step per minute, 1440 steps a day. The seed changes with the date, so the plate looks different every day.',
+ '12枚のランダムなシャーレは「plate12」に、名前と誕生日から育つシャーレは「あなたのシャーレ」にあります。':'Twelve random plates live in Plate 12; a plate grown from your name and birthday lives in Your plate.','画像を保存':'Save image','培養中のシャーレ':'Growing plate'};
 const STR_EN={hy:'Radial hyphae',de:'Dendritic',ri:'Concentric rings',sw:'Swarm lines',ye:'Yeast spots',co:'Cotton'};
 const PH_EN={'新月':'New moon','三日月':'Crescent','上弦の月':'First quarter','満ちゆく月':'Waxing gibbous','満月':'Full moon','欠けゆく月':'Waning gibbous','下弦の月':'Last quarter','有明月':'Waning crescent'};
 const SIGN_EN={'水瓶座':'Aquarius','魚座':'Pisces','牡羊座':'Aries','牡牛座':'Taurus','双子座':'Gemini','蟹座':'Cancer','獅子座':'Leo','乙女座':'Virgo','天秤座':'Libra','蠍座':'Scorpio','射手座':'Sagittarius','山羊座':'Capricorn'};
 const EL_EN={fire:'Fire',air:'Air',earth:'Earth',water:'Water'},TEX_EN={fire:'a luminous, bursting spore texture',air:'a light, misty texture',earth:'a dense, velvety texture',water:'a deep, layered water-film texture'};
 const HARM_EN={'類似色':'Analogous','補色':'Complementary','分裂補色':'Split complementary','トライアド':'Triad','テトラード':'Tetrad','広い類似色':'Wide analogous','ダブル補色':'Double complementary','ペンタード':'Pentad','単色と差し色':'Mono + accent'};
 const WD_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],PLN_EN=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'];
+const mixL=g=>g.types.map(sName).join(L('・',' · ')),texL=g=>g.texes.map(k=>L(TEXN[k][0],TEXN[k][1])).join(L('・',' · '));
 const sName=t=>L(TYPES[t].n,STR_EN[t]),phL=p=>L(p,PH_EN[p]||p),signL=s=>L(s,SIGN_EN[s]||s),harmL=h=>L(h,HARM_EN[h]||h),elL=e=>L(ELN[e],EL_EN[e]);
 function applyStatic(){root.lang=LANG;
  document.querySelectorAll('[data-t]').forEach(e=>{if(e.dataset.ja===undefined)e.dataset.ja=e.textContent;e.textContent=LANG==='en'?(EN[e.dataset.ja]??e.dataset.ja):e.dataset.ja;});
@@ -719,14 +878,25 @@ $('bgc').addEventListener('input',e=>setBg(e.target.value));
 /* gallery */
 const grid=$('grid'),N=12,GW=small?150:200;let views=[],gi=0;
 let gPals=null,gUrls=[];
-function buildGallery(){
- const base=(Math.random()*9000|0)+1000;grid.innerHTML='';views=[];
- for(let i=0;i<N;i++){const g=genome(base+i*37),b=document.createElement('button');b.className='cell';let gi_=-1;if(gPals){const n=gPals.length;gi_=i%n;g.palObj=palFrom(gPals[gi_],Math.floor(i/n)+i);g.pat+=' · img'+(gi_+1);}
-  b.setAttribute('aria-label',L('プレート '+pad(g.seed%10000,4)+' を開く','Open plate '+pad(g.seed%10000,4)));
-  b.innerHTML=`<canvas></canvas><span class="mono"><b>PL-${pad(g.seed%10000,4)}</b><em>${gi_>=0?'IMG '+(gi_+1)+' · ':''}${[...new Set(g.cols.map(c=>CODES[c.t]))].join('·')}</em></span>`;
-  grid.appendChild(b);const v=new View(b.querySelector('canvas'),GW,g);views.push(v);b.addEventListener('click',()=>openDish(g));}
- requestAnimationFrame(()=>views.forEach(v=>v.size()));
+let keep=[];try{keep=JSON.parse(localStorage.getItem('petri-keep1')||'[]');}catch(e){}
+if(!Array.isArray(keep)||keep.length!==N)keep=Array(N).fill(null);
+const specs=Array(N).fill(null),saveKeep=()=>{try{localStorage.setItem('petri-keep1',JSON.stringify(keep));}catch(e){}};
+function newSpec(i){const s=(Math.random()*9000|0)+1000;if(!gPals)return{s};const n=gPals.length,m=i%n;return{s,p:gPals[m],k:Math.floor(i/n)+i+(Math.random()*7|0),n:m};}
+function specG(sp){const g=genome(sp.s);if(sp.p){g.palObj=palFrom(sp.p,sp.k);g.pat+=' · img'+(sp.n+1);}return g;}
+function keepUI(){const k=keep.filter(Boolean).length;
+ grid.querySelectorAll('.keep').forEach((b,i)=>{const on=!!keep[i];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?L('キープを外す','Remove keep'):L('キープする','Keep'));b.title=on?L('キープ中','Kept'):L('キープ','Keep');b.parentNode.classList.toggle('kept',on);});
+ $('kcount').innerHTML=`<b>KEEP</b> ${k} / ${N}`;$('kclear').disabled=!k;$('reseed').disabled=k===N;$('reseed').textContent=L('再培養','Reroll');}
+function makeCell(i){const sp=specs[i],g=specG(sp),c=document.createElement('div');c.className='cell';
+ c.innerHTML=`<button class="open" type="button" aria-label="${L('プレート '+pad(g.seed%10000,4)+' を開く','Open plate '+pad(g.seed%10000,4))}"><canvas></canvas></button><button class="keep" type="button"></button><span class="mono"><b>PL-${pad(g.seed%10000,4)}</b><em>${sp.p?'IMG '+(sp.n+1)+' · ':''}${[...new Set(g.cols.map(c=>CODES[c.t]))].join('·')}</em></span>`;
+ c.querySelector('.open').addEventListener('click',()=>openDish(g));
+ c.querySelector('.keep').addEventListener('click',()=>{const j=[...grid.children].indexOf(c);keep[j]=keep[j]?null:specs[j];saveKeep();keepUI();});
+ const old=grid.children[i];if(old)grid.replaceChild(c,old);else grid.appendChild(c);
+ const v=new View(c.querySelector('canvas'),GW,g);views[i]=v;return v;}
+function buildGallery(){const fresh=[];
+ for(let i=0;i<N;i++){if(keep[i]&&grid.children[i]&&specs[i]===keep[i])continue;specs[i]=keep[i]||newSpec(i);fresh.push(makeCell(i));}
+ keepUI();requestAnimationFrame(()=>fresh.forEach(v=>v.size()));
 }
+$('kclear').onclick=()=>{keep=Array(N).fill(null);saveKeep();keepUI();};
 $('gsave').onclick=()=>{
  const C=3,R=4,cell=400,gap=40,pd=80,lab=44,Wc=pd*2+C*cell+(C-1)*gap,Hc=pd*2+R*(cell+lab)+(R-1)*gap+20,cv=mk(1);cv.width=Wc;cv.height=Hc;
  const x=cv.getContext('2d'),ink=LIGHT?'rgba(20,26,26,.72)':'rgba(221,230,228,.72)';x.fillStyle=$('bgc').value;x.fillRect(0,0,Wc,Hc);
@@ -773,12 +943,12 @@ let imgPal=null,imgUrl='';
 function loadImg(file,cb){if(!file)return;const url=URL.createObjectURL(file),im=new Image();
  im.onload=()=>{const cl=extract(im);if(!cl)return;imgPal=cl;if(imgUrl)URL.revokeObjectURL(imgUrl);imgUrl=url;cb(cl);};im.src=url;}
 const palSeed=cl=>hashStr(cl.map(o=>toHex(o.c)).join(''))%9000+1000;
-function imgDish(seed){const g=genome(seed);g.palObj=palFrom(imgPal,seed);g.pat+=' · img';cust=false;openDish(g);
+function imgDish(seed){const g=genome(seed);g.palObj=palFrom(imgPal,seed);g.pat+=' · img';openDish(g);
  $('dprev').innerHTML=prevHTML(imgPal,imgUrl);$('dprev').hidden=false;$('imgAgain').disabled=false;$('imgCust').disabled=false;}
 $('imgf').addEventListener('change',e=>loadImg(e.target.files[0],cl=>imgDish(palSeed(cl))));
 $('imgAgain').onclick=()=>{if(imgPal)imgDish((Math.random()*9000|0)+1000);};
-$('imgCust').onclick=()=>{if(!imgPal)return;const p=palFrom(imgPal,0);$('cm1').value=toHex(p.m[0]);$('cm2').value=toHex(p.m[3]);
- ['cs1','cs2','cs3'].forEach((id,i)=>$(id).value=toHex(p.c[Math.min(p.c.length-1,Math.round(i*(p.c.length-1)/2))]));cust=true;paintUI();
+$('imgCust').onclick=()=>{if(!imgPal)return;const p=palFrom(imgPal,0),n=p.c.length;$('cm1').value=toHex(p.m[0]);$('cm2').value=toHex(p.m[3]);
+ TKEYS.forEach((k,i)=>tcol[k]=[p.c[i%n],p.c[(i+1)%n],p.c[(i+2)%n]]);syncStrain();paintUI();
  const a=hx($('cm1').value),b=hx($('cm2').value);main.sim.setMedia([a,mixc(a,b,.35),b,mixc(a,b,.7),a]);main.render();};
 function prevMulti(){const n=gPals.length;return`<div class="mprev">${gPals.map((cl,k)=>`<figure><img src="${gUrls[k]}" alt="${L('抽出元の画像','Source image')} ${k+1}"><figcaption class="mono">IMG ${k+1}</figcaption><div class="pbar">${cl.map(o=>`<span style="flex:${o.f.toFixed(3)};background:${toHex(o.c)}"></span>`).join('')}</div></figure>`).join('')}</div>
  <p class="pinfo mono">${L(`${n}枚の画像 → 12枚のシャーレ`,`${n} image${n>1?'s':''} → 12 plates`)}${n===1?L('（12枚すべてこの画像の色）',' (all 12 use its colours)'):n<12?L('（足りない分は順番にくり返します）',' (images repeat in turn)'):''}</p>`;}
@@ -790,40 +960,43 @@ $('imgf2').addEventListener('change',async e=>{const fs=[...e.target.files].filt
  requestAnimationFrame(()=>{const y=$('grid').getBoundingClientRect().top+scrollY-12;if(y<scrollY||y>scrollY+innerHeight*.5)scrollTo({top:y,behavior:'smooth'});});});
 $('imgOff').onclick=()=>{gPals=null;gUrls.forEach(u=>URL.revokeObjectURL(u));gUrls=[];$('gprev').hidden=true;$('imgOff').hidden=true;buildGallery();};
 /* dish */
-const DW=small?400:520,SPD=[.5,1,2,4];let main=null,playing=true,sel='hy',spd=1,drag=null,cust=false;
+const DW=small?400:520,SPD=[.5,1,2,4];let main=null,playing=true,sel='hy',spd=1,drag=null,tcol={};
 const dc=$('dc');ro.observe(dc);
 const cstops=()=>['cs1','cs2','cs3'].map(i=>hx($(i).value));
+const typeStops=t=>{if(tcol[t])return tcol[t];const c=main.sim.pal.c,n=c.length,i=TKEYS.indexOf(t);return[c[i%n],c[(i+1)%n],c[(i+2)%n]];};
+function emptyG(){const a=hx($('cm1').value),b=hx($('cm2').value),pal=main?main.sim.pal:PALS[3];return{seed:(Math.random()*9000|0)+1000,palObj:{m:[a,mixc(a,b,.35),b,mixc(a,b,.7),a],c:pal.c,p:pal.p},pat:'manual',cols:[],hum:.5};}
+function playUI(){$('dStart').classList.toggle('on',playing);$('dPause').classList.toggle('on',!playing);}
 function openDish(g){show('d');if(!main){main=new View(dc,DW,g);main.ann=$('ann').classList.contains('on');}else main.load(g);setAura($('dstage'),main.sim.pal);
  main.size();syncInputs();paintUI();}
 function syncInputs(){const s=main.sim;$('cm1').value=toHex(s.mstops[0]);$('cm2').value=toHex(s.mstops[Math.min(2,s.mstops.length-1)]);
- if(!cust){const c=s.pal.c;['cs1','cs2','cs3'].forEach((id,i)=>$(id).value=toHex(c[Math.min(i,c.length-1)]));}}
+ syncStrain();}
+function syncStrain(){typeStops(sel).forEach((c,i)=>$('cs'+(i+1)).value=toHex(c));}
 function paintUI(){
- const pal=main.sim.pal,st=cust?cstops():null;
- $('strains').innerHTML=TKEYS.map((t,i)=>{const bg=st?`linear-gradient(135deg,${st.map(toHex).join(',')})`:`rgb(${pal.c[i%pal.c.length].map(Math.round)})`;
+ const pal=main.sim.pal;
+ $('strains').innerHTML=TKEYS.map((t,i)=>{const bg=`linear-gradient(135deg,${typeStops(t).map(toHex).join(',')})`;
   return`<button class="strain${t===sel?' on':''}" data-t="${t}" aria-pressed="${t===sel}"><i style="background:${bg}"></i>${sName(t)}<small>${CODES[t]}</small></button>`;}).join('');
  $('pals').innerHTML=PALS.map((p,i)=>`<button data-p="${i}" class="${p===pal?'on':''}" aria-label="${L('培地プリセット','Medium preset')} ${i+1}"><i style="background:linear-gradient(90deg,${toHex(p.m[0])} 0 40%,${p.c.slice(0,3).map((c,k)=>toHex(c)+' '+(40+k*20)+'% '+(60+k*20)+'%').join(',')})"></i></button>`).join('');
- $('cgrad').style.background=`linear-gradient(90deg,${cstops().map(toHex).join(',')})`;
- $('cuse').classList.toggle('on',cust);$('cuse').setAttribute('aria-pressed',cust);$('fuse').classList.toggle('on',main.sim.fuse);
+ $('cgrad').style.background=`linear-gradient(90deg,${typeStops(sel).map(toHex).join(',')})`;
+ $('cuse').disabled=!tcol[sel];$('tcolLab').textContent=L(`選択中：${sName(sel)} の色（中心・中間・縁）`,`Selected: ${sName(sel)} colours (core · middle · edge)`);playUI();$('fuse').classList.toggle('on',main.sim.fuse);
 }
-$('strains').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;sel=b.dataset.t;paintUI();});
+$('strains').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;sel=b.dataset.t;syncStrain();paintUI();});
 $('pals').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PALS[+b.dataset.p];main.sim.pal=p;main.sim.setMedia(p.m);setAura($('dstage'),p);
- cust=false;syncInputs();main.render();paintUI();});
+ syncInputs();main.render();paintUI();});
 const media=()=>{const a=hx($('cm1').value),b=hx($('cm2').value);main.sim.setMedia([a,mixc(a,b,.35),b,mixc(a,b,.7),a]);main.render();};
 $('cm1').addEventListener('input',media);$('cm2').addEventListener('input',media);
-for(const id of['cs1','cs2','cs3'])$(id).addEventListener('input',()=>{cust=true;paintUI();});
-$('cuse').onclick=()=>{cust=!cust;paintUI();};
+for(const id of['cs1','cs2','cs3'])$(id).addEventListener('input',()=>{tcol[sel]=cstops();paintUI();});
+$('cuse').onclick=()=>{delete tcol[sel];syncStrain();paintUI();};
 dc.addEventListener('pointerdown',e=>{if(!main)return;const r=dc.getBoundingClientRect(),S=dc.width,rD=S*(main.ann?.415:.425),o=rD*(main.W/2)/main.sim.R,s=main.sim;
  const x=((e.clientX-r.left)*S/r.width-(S/2-o))/(2*o)*main.W,y=((e.clientY-r.top)*S/r.height-(S/2-o))/(2*o)*main.W;
- if((x-s.cx)**2+(y-s.cy)**2>(s.R-4)**2)return;const col=s.newCol(sel,cust?{stops:cstops()}:undefined);if(!col)return;
+ if((x-s.cx)**2+(y-s.cy)**2>(s.R-4)**2)return;const col=s.newCol(sel,{stops:typeStops(sel)});if(!col)return;
  s.seed(col,x,y,TYPES[sel].seed);drag={col,x,y,r,S,o};main.done=false;s.idle=0;dc.setPointerCapture(e.pointerId);main.render();});
 dc.addEventListener('pointermove',e=>{if(!drag)return;const{r,S,o}=drag,x=((e.clientX-r.left)*S/r.width-(S/2-o))/(2*o)*main.W,y=((e.clientY-r.top)*S/r.height-(S/2-o))/(2*o)*main.W;
  if(Math.hypot(x-drag.x,y-drag.y)>6*main.sim.s){main.sim.seed(drag.col,x,y,Math.max(2,TYPES[drag.col.k].seed/6|0));drag.x=x;drag.y=y;main.done=false;}});
 const end=()=>{drag=null;};dc.addEventListener('pointerup',end);dc.addEventListener('pointercancel',end);
-$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?L('一時停止','Pause'):L('再生','Play');};
+$('dStart').onclick=()=>{playing=true;playUI();};$('dPause').onclick=()=>{playing=false;playUI();};
 $('spd').onclick=()=>{spd=(spd+1)%SPD.length;$('spd').textContent=L('速度 ','Speed ')+SPD[spd]+'×';};
 $('newp').onclick=()=>openDish(genome((Math.random()*9000|0)+1000));
-$('empty').onclick=()=>{const a=hx($('cm1').value),b=hx($('cm2').value);
- openDish({seed:(Math.random()*9000|0)+1000,palObj:{m:[a,mixc(a,b,.35),b,mixc(a,b,.7),a],c:main?main.sim.pal.c:PALS[3].c,p:main?main.sim.pal.p:PALS[3].p},pat:'manual',cols:[],hum:.5});};
+$('dClear').onclick=()=>{openDish(emptyG());};
 $('fuse').onclick=()=>{main.sim.fuse=!main.sim.fuse;paintUI();};
 $('ann').onclick=()=>{const on=$('ann').classList.toggle('on');main.ann=on;main.draw();};
 $('snap').onclick=()=>showImg(dc,'petri-plate-'+main.sim.g.seed);
@@ -841,24 +1014,26 @@ function renderReading(){if(!pG||!pR)return;const g=pG,R=pR,E=ELEM[R.el],n=Math.
  const full=R.full>.62?L('輪郭がくっきりと輝き、培地は明るく鮮やか','crisp, glowing outlines on a bright, vivid medium'):R.full<.38?L('湿度が高く幻想的に滲み、培地は夜の暗さ','humid, dreamy bleeding on a night-dark medium'):L('滲みと輪郭のあいだ','between soft bleeding and crisp outlines');
  const S=g.scheme,dg=v=>Math.round(((v%360)+360)%360)+'°',sw=c=>`<i style="display:inline-block;width:12px;height:12px;vertical-align:-1px;background:${toHex(c)};box-shadow:0 0 0 1px rgba(128,128,128,.4)"></i>`,fl=R.layout==='flower';
  const rows=LANG==='en'?[['Life path',`<b>${R.lp}</b> → <b>${n}</b> spores on the vertices of a ${fl?'Flower of Life':'star'}`],
-  ['Name gematria',`<b>${R.gs}</b> → <b>${R.nn}</b> · ${R.ch<.5?'straight, strong hyphae':'fine, intricately tangled hyphae'} (${sName(g.type)}) · harmony “${harmL(S.harm)}”`],
+  ['Name gematria',`<b>${R.gs}</b> → <b>${R.nn}</b> · ${R.ch<.5?'straight, strong hyphae':'fine, intricately tangled hyphae'} · harmony “${harmL(S.harm)}”`],
   ['Birthday hue',`day <b>${R.doy}</b> of ${R.ylen} → hue <b>${dg(S.Hd)}</b>`],
   ['Birth frequency',`<b>${S.freq.toFixed(1)} Hz</b> (nearest Solfeggio ${S.near} Hz) → ×2<sup>${S.Ls.k}</sup> into light <b>${S.Ls.thz.toFixed(0)} THz / ${S.Ls.nm.toFixed(0)} nm</b> → hue <b>${dg(S.Hs)}</b>`],
   ['Planetary tone',`Born on a ${WD_EN[R.wd]} · ${PLN_EN[R.wd]} <b>${S.P[2]} Hz</b> → <b>${S.Lp.nm.toFixed(0)} nm</b> → hue <b>${dg(S.Hp)}</b>`],
   ['Name colours',`${S.nchar} characters → a ${S.stops.length}-colour gradient ${S.stops.map(sw).join(' ')}<div class="grad" style="background:linear-gradient(90deg,${S.stops.map(toHex).join(',')})"></div>`],
   ['Moon on your birthday',`<b>${R.age.toFixed(1)}</b> · ${phL(R.ph)} → ${full} ${S.media.map(sw).join(' ')}`],
-  ['Sign and element',`${signL(R.sign)} · ${elL(R.el)} element → ${TEX_EN[R.el]} (texture only, not colour)`],
-  ['Maturation',`<b>${R.days.toLocaleString('en-US')}</b> days alive → <b>${R.steps.toLocaleString('en-US')}</b> steps`],
+  ['Strains',`The 8 digits of the birth date → one strain per spore: <b>${mixL(g)}</b>`],
+  ['Textures',`Each letter of the name → one texture per spore: <b>${texL(g)}</b>`],
+  ['Maturation',`<b>${R.days.toLocaleString('en-US')}</b> days alive → <b>${R.steps.toLocaleString('en-US')}</b> steps · <b>${Math.floor(R.days/365.25/15)}</b> visitor colonies (one every 15 years) · spore heads grow denser with age`],
   ['Fusion','Specks of light appear where hyphae from different spores meet']]
  :[['ライフパス数',`<b>${R.lp}</b> → 胞子 <b>${n}</b> 個を${fl?'フラワー・オブ・ライフ':'星形'}の頂点に配置`],
-  ['名前のゲマトリア値',`<b>${R.gs}</b> → <b>${R.nn}</b> ・ ${R.ch<.5?'真っ直ぐ力強く伸びる菌糸':'細かく絡み合う繊細な菌糸'}（${sName(g.type)}）・配色ルール「${S.harm}」`],
+  ['名前のゲマトリア値',`<b>${R.gs}</b> → <b>${R.nn}</b> ・ ${R.ch<.5?'真っ直ぐ力強く伸びる菌糸':'細かく絡み合う繊細な菌糸'}・配色ルール「${S.harm}」`],
   ['誕生日の色相',`${R.ylen}日のうち <b>${R.doy}</b> 日目 → 色相 <b>${dg(S.Hd)}</b>`],
   ['誕生周波数',`<b>${S.freq.toFixed(1)} Hz</b>（最寄りのソルフェジオ ${S.near} Hz）→ 2<sup>${S.Ls.k}</sup> 倍して光へ <b>${S.Ls.thz.toFixed(0)} THz / ${S.Ls.nm.toFixed(0)} nm</b> → 色相 <b>${dg(S.Hs)}</b>`],
   ['惑星音',`${S.P[0]}曜日生まれ・${S.P[1]} <b>${S.P[2]} Hz</b> → <b>${S.Lp.nm.toFixed(0)} nm</b> → 色相 <b>${dg(S.Hp)}</b>`],
   ['名前の色',`${S.nchar} 文字 → ${S.stops.length} 色のグラデーション ${S.stops.map(sw).join(' ')}<div class="grad" style="background:linear-gradient(90deg,${S.stops.map(toHex).join(',')})"></div>`],
   ['誕生日の月齢',`<b>${R.age.toFixed(1)}</b> ・ ${R.ph} → ${full} ${S.media.map(sw).join(' ')}`],
-  ['星座とエレメント',`${R.sign} ・ ${ELN[R.el]}のエレメント → ${E.tex}（色ではなく質感に反映）`],
-  ['熟成',`生後 <b>${R.days.toLocaleString()}</b> 日 → <b>${R.steps.toLocaleString()}</b> ステップ`],
+  ['菌株',`生年月日の8桁 → 胞子ごとの菌株：<b>${mixL(g)}</b>`],
+  ['質感',`名前の各文字 → 胞子ごとの質感：<b>${texL(g)}</b>`],
+  ['熟成',`生後 <b>${R.days.toLocaleString()}</b> 日 → <b>${R.steps.toLocaleString()}</b> ステップ・来訪者 <b>${Math.floor(R.days/365.25/15)}</b> 個（15年ごとに1つ）・年齢とともに胞子の頭が増える`],
   ['結実','異なる胞子の菌糸が出会った場所に光の粒が生まれます']];
  $('reading').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
 }
@@ -866,19 +1041,20 @@ $('pdate').max=new Date().toISOString().slice(0,10);
 $('who').addEventListener('submit',e=>{e.preventDefault();grow();});
 $('pplay').onclick=()=>{pplay=!pplay;$('pplay').textContent=pplay?L('一時停止','Pause'):L('再生','Play');};
 $('pspd').onclick=()=>{pspd=(pspd+1)%SPD.length;$('pspd').textContent=L('速度 ','Speed ')+SPD[pspd]+'×';};
-$('prestart').onclick=()=>{if(pv){pv.load(pv.sim.g);}};
-function pday(){const s=pv.sim;return s.tips.length?Math.min(pR.days,Math.round(s.t/s.T*pR.days)):pR.days;}
+$('prestart').onclick=()=>{if(pv){pv.load(pv.sim.g);pplay=true;$('pplay').textContent=L('一時停止','Pause');}};
+const growing=s=>s.tips.length>0||(!!s.T&&s.t<s.T);
+function pday(){const s=pv.sim;return growing(s)?Math.min(pR.days,Math.round(Math.min(1,s.t/s.T)*pR.days)):pR.days;}
 
 /* today */
 const tc=$('tc');ro.observe(tc);let tv=null,tDay='';
 function buildToday(){
  const now=new Date(),ds=`${now.getFullYear()}-${pad(now.getMonth()+1,2)}-${pad(now.getDate(),2)}`;if(ds===tDay)return;tDay=ds;
- const dn=dayName(now.getMonth()+1,now.getDate()),R=reading(dn,ds,now),g=personal(dn,R),S=g.scheme,n=Math.min(R.lp,33);g.T=1440;g.pat='today';const sl=daySlow(g.type,n);g.cols.forEach(c=>c.o.slow=sl);
+ const dn=dayName(now.getMonth()+1,now.getDate());tDN=dn;const R=reading(dn,ds,now),g=personal(dn,R),S=g.scheme,n=Math.min(R.lp,33);g.T=1440;g.pat='today';g.cols.forEach(c=>c.o.slow=daySlow(c.t,n));
  if(!tv)tv=new View(tc,DW,g);else tv.load(g);tv.size();
  setAura($('tplate'),g.palObj);$('tcode').textContent=`${S.freq.toFixed(1)}.${S.Ls.nm.toFixed(0)}.${pad(Math.round(S.Hd),3)}`;
  tG=g;tR=R;renderToday();
 }
-let tG=null,tR=null;
+let tG=null,tR=null,tDN='';
 function drawLeads(){const svg=$('leads'),H=$('hero');if(!svg||!H)return;if(getComputedStyle(svg).display==='none'||H.offsetParent===null){svg.innerHTML='';return;}
  const hr=H.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${hr.width.toFixed(1)} ${hr.height.toFixed(1)}`);let d='';
  document.querySelectorAll('.note[data-node]').forEach(n=>{const nd=$(n.dataset.node);if(!nd)return;const a=n.getBoundingClientRect(),b=nd.getBoundingClientRect();
@@ -900,22 +1076,22 @@ function renderToday(){if(!tG)return;const now=new Date(),g=tG,R=tR,S=g.scheme,n
   ['Today’s frequency',`<b>${S.freq.toFixed(1)} Hz</b> (nearest Solfeggio ${S.near} Hz) → <b>${S.Ls.nm.toFixed(0)} nm</b> → hue <b>${dg(S.Hs)}</b>`],
   ['Planetary tone',`${WD_EN[R.wd]} · ${PLN_EN[R.wd]} <b>${S.P[2]} Hz</b> → <b>${S.Lp.nm.toFixed(0)} nm</b> → hue <b>${dg(S.Hp)}</b>`],
   ['Moon',`<b>${R.age.toFixed(1)}</b> · ${phL(R.ph)}`],
-  ['Date number',`<b>${R.lp}</b> → <b>${n}</b> spores · ${fl?'Flower of Life':'star'} layout · harmony “${harmL(S.harm)}” · ${signL(R.sign)} texture`],
+  ['Date number',`<b>${R.lp}</b> → <b>${n}</b> spores · ${fl?'Flower of Life':'star'} layout · harmony “${harmL(S.harm)}” · ${g.types.length} strains`],
   ['Today’s colours',grad]]
  :[['日付の色相',`${R.ylen}日のうち <b>${R.doy}</b> 日目 → 色相 <b>${dg(S.Hd)}</b>`],
   ['今日の周波数',`<b>${S.freq.toFixed(1)} Hz</b>（最寄りのソルフェジオ ${S.near} Hz）→ <b>${S.Ls.nm.toFixed(0)} nm</b> → 色相 <b>${dg(S.Hs)}</b>`],
   ['惑星音',`${S.P[0]}曜日・${S.P[1]} <b>${S.P[2]} Hz</b> → <b>${S.Lp.nm.toFixed(0)} nm</b> → 色相 <b>${dg(S.Hp)}</b>`],
   ['月齢',`<b>${R.age.toFixed(1)}</b> ・ ${R.ph}`],
-  ['日付の数',`<b>${R.lp}</b> → 胞子 <b>${n}</b> 個・${fl?'フラワー・オブ・ライフ':'星形'}配置・配色「${S.harm}」・${R.sign}の質感`],
+  ['日付の数',`<b>${R.lp}</b> → 胞子 <b>${n}</b> 個・${fl?'フラワー・オブ・ライフ':'星形'}配置・配色「${S.harm}」・${g.types.length}種の菌株`],
   ['今日の色',grad]];
  const star='<svg class="mk" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3"><path d="M22 2v40M2 22h40M7.9 7.9l28.2 28.2M36.1 7.9 7.9 36.1"/></svg>';
  const f=S.freq.toFixed(1),nm=S.Ls.nm.toFixed(0),lay=fl?L('フラワー・オブ・ライフ','Flower of Life'):L('星形','star'),hm=harmL(S.harm);
  $('c1').innerHTML=`<b>${f} Hz → ${nm} nm</b>${L('今日の音を光の波長へ','Today’s tone, transposed into light')}`;
  $('c2').innerHTML=`<b>${L(S.P[1],PLN_EN[R.wd])} ${S.P[2]} Hz</b>${L(S.P[0]+'曜日',WD_EN[R.wd])} → ${S.Lp.nm.toFixed(0)} nm`;
  $('c3').innerHTML=`<b>${R.age.toFixed(1)} · ${phL(R.ph)}</b>${L('月齢が滲みと輪郭を決める','The moon sets bleed and edge')}`;
- $('c4').innerHTML=`<b>${n} · ${lay}</b>${L(`配色「${hm}」・${R.sign}の質感`,`${hm} harmony · ${signL(R.sign)} texture`)}`;
- $('tstate').innerHTML=L(`今日の寒天は ${star} <span class="box">${f} Hz</span> の音から <span class="hl">${nm} nm</span> の光へ。${n}つの胞子が<span class="box">${lay}</span>に並び、1分ごとに静かに広がっていく。`,
-  `Today’s agar turns ${star} <span class="box">${f} Hz</span> of sound into <span class="hl">${nm} nm</span> of light. ${n} spores, set on a <span class="box">${lay}</span>, spread quietly — one step a minute.`);
+ $('c4').innerHTML=`<b>${n} · ${lay}</b>${mixL(g)}`;
+ $('tstate').innerHTML=L(`今日の培養皿は ${star} <span class="box">${f} Hz</span> の音から <span class="hl">${nm} nm</span> の光へ。${n}つの胞子が<span class="box">${lay}</span>に並び、1分ごとに静かに広がっていく。`,
+  `Today’s plate turns ${star} <span class="box">${f} Hz</span> of sound into <span class="hl">${nm} nm</span> of light. ${n} spores, set on a <span class="box">${lay}</span>, spread quietly — one step a minute.`);
  $('tnote2').textContent=L(`日付の色相 ${Math.round(S.Hd)}° ・ ${R.ylen}日のうち${R.doy}日目 ・ 配色「${hm}」`,`Date hue ${Math.round(S.Hd)}° · day ${R.doy} of ${R.ylen} · ${hm} harmony`);
  requestAnimationFrame(drawLeads);
  setTicker();
@@ -933,6 +1109,7 @@ function todayTick(fr){
    :`${hm} · ${s.t} / 1440 `+L('ステップ · ','steps · ')+(s.tips.length?L(`次の成長まで ${sec}秒`,`next growth in ${sec}s`):L('コロニーは成熟しました','The colonies have matured'));}
  return far;
 }
+$('tgo').onclick=()=>{show('p');scrollTo({top:0});};
 $('topen').onclick=()=>{if(tv)openDish(tv.sim.g);};
 
 /* share card: specimen spec sheet x aura poster */
@@ -987,9 +1164,9 @@ function personalInfo(){
   rows:[['BIRTH',birth,null],['DAYS',showD?R.days.toLocaleString():'—',showD?R.days/36500:null],['LIFE PATH',String(R.lp),R.lp/33],['NAME NUMBER',showN?`${R.gs} → ${R.nn}`:String(R.nn),R.nn/9],
    ['FREQUENCY',S.freq.toFixed(1)+' HZ',lpos(S.freq,174,963)],['WAVELENGTH',S.Ls.nm.toFixed(0)+' NM',(S.Ls.nm-375)/385],['HUE',Math.round(S.Hd)+'°',S.Hd/360],
    ['PLANET',`${PL_EN[R.wd]} ${S.P[2]} HZ`,(S.P[2]-126)/96],['MOON',`${R.age.toFixed(1)} ${phL(R.ph)}`,R.age/29.53],['HUMIDITY',(1-R.full).toFixed(2),1-R.full],
-   ['SPORES',String(n),n/33],['BRANCHING',R.ch.toFixed(2),R.ch],['FUSION',String(s.sparks.length),s.sparks.length/280],
-   ['TEXTURE',`${elL(R.el)} / ${L(TEXW[R.el],TEXW_EN[R.el])}`,null],['HARMONY',harmL(S.harm),null],['COLOR','',S.stops.slice(0,7)]],
-  msg:s.tips.length?(showD?L(`熟成中 — ${d.toLocaleString()} / ${R.days.toLocaleString()} 日`,`Maturing — day ${d.toLocaleString('en-US')} of ${R.days.toLocaleString('en-US')}`):L(`熟成中 — ${Math.round(s.t/s.T*100)}%`,`Maturing — ${Math.round(s.t/s.T*100)}%`)):showD?L(`あなたがこの世に生まれてから ${d.toLocaleString()} 日分の生命の広がり`,`${d.toLocaleString('en-US')} days of life, unfolding since you were born`):L('名前と誕生日から育った、ただひとつのシャーレ','A one-of-a-kind dish grown from a name and a birthday'),
+   ['SPORES',String(n),n/33],['BRANCHING',R.ch.toFixed(2),R.ch],['FUSION',String(s.sparks.length),s.sparks.length/280],['VISITORS',String(s.cols.filter(c=>c.vis).length),Math.min(1,s.cols.filter(c=>c.vis).length/6)],['SPORE HEADS',String(s.dots.length),s.dotN?Math.min(1,s.dots.length/1500):0],
+   ['STRAINS',s.g.types.map(k=>CODES[k]).join(' · '),null],['TEXTURE',s.g.texes.map(k=>TEXN[k][1]).join(' · '),null],['HARMONY',harmL(S.harm),null],['COLOR','',S.stops.slice(0,7)]],
+  msg:growing(s)?(showD?L(`熟成中 — ${d.toLocaleString()} / ${R.days.toLocaleString()} 日`,`Maturing — day ${d.toLocaleString('en-US')} of ${R.days.toLocaleString('en-US')}`):L(`熟成中 — ${Math.round(s.t/s.T*100)}%`,`Maturing — ${Math.round(s.t/s.T*100)}%`)):showD?L(`あなたがこの世に生まれてから ${d.toLocaleString()} 日分の生命の広がり`,`${d.toLocaleString('en-US')} days of life, unfolding since you were born`):L('名前と誕生日から育った、ただひとつのシャーレ','A one-of-a-kind plate grown from a name and a birthday'),
   foot:'seed '+s.g.seed,file:'petri-card-'+(showN?'':'anon-')+s.g.seed};
 }
 $('oYear').addEventListener('change',()=>{const on=$('oYear').checked;$('oDays').disabled=!on;if(!on)$('oDays').checked=false;});
@@ -1006,18 +1183,24 @@ $('tsnap').onclick=()=>{if(!tv)return;const s=tv.sim,S=s.g.scheme,R=reading(dayN
 /* language */
 $('lang').onclick=()=>{LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('petri-lang2',LANG);}catch(e){}
  applyStatic();modalHint();renderToday();renderReading();if(main)paintUI();
- $('play').textContent=playing?L('一時停止','Pause'):L('再生','Play');$('spd').textContent=L('速度 ','Speed ')+SPD[spd]+'×';
+ playUI();$('spd').textContent=L('速度 ','Speed ')+SPD[spd]+'×';
  $('pplay').textContent=pplay?L('一時停止','Pause'):L('再生','Play');$('pspd').textContent=L('速度 ','Speed ')+SPD[pspd]+'×';
- if(gBuilt)views.forEach((v,i)=>{const c=grid.children[i];if(c)c.setAttribute('aria-label',L('プレート ','Open plate ')+pad(v.sim.g.seed%10000,4)+L(' を開く',''));});
+ if(gBuilt){keepUI();views.forEach((v,i)=>{const c=grid.children[i]&&grid.children[i].querySelector('.open');if(c)c.setAttribute('aria-label',L('プレート ','Open plate ')+pad(v.sim.g.seed%10000,4)+L(' を開く',''));});}
  if(gPals&&!$('gprev').hidden)$('gprev').innerHTML=prevMulti();if(imgPal&&!$('dprev').hidden)$('dprev').innerHTML=prevHTML(imgPal,imgUrl);
  const bg=$('bgc').value;$('bgs').querySelectorAll('[data-bg]').forEach(b=>b.setAttribute('aria-label',L('背景','Background')+' '+b.dataset.bg));};
 /* views */
 let mode='t',gBuilt=false;
-function show(m){mode=m;for(const[k,id]of[['t','viewT'],['g','viewG'],['d','viewD'],['p','viewP']]){$(id).hidden=m!==k;}
- $('tabT').classList.toggle('on',m==='t');$('tabG').classList.toggle('on',m==='g');$('tabD').classList.toggle('on',m==='d');$('tabP').classList.toggle('on',m==='p');
+function show(m){mode=m;for(const[k,id]of[['t','viewT'],['g','viewG'],['d','viewD'],['p','viewP'],['r','viewR']]){$(id).hidden=m!==k;}
+ $('tabT').classList.toggle('on',m==='t');$('tabG').classList.toggle('on',m==='g');$('tabD').classList.toggle('on',m==='d');$('tabP').classList.toggle('on',m==='p'||(m==='r'&&typeof rFrom!=='undefined'&&rFrom==='p'));
+ if(m!=='r'&&location.hash==='#rules'){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
  if(m==='t'){if(tv)tv.size();requestAnimationFrame(drawLeads);}if(m==='g'){if(!gBuilt){gBuilt=true;buildGallery();}views.forEach(v=>v.size());}if(m==='d'&&main)main.size();if(m==='p'){if(!pv)grow();else pv.size();}}
-$('tabT').onclick=()=>show('t');$('tabG').onclick=()=>show('g');
-$('tabD').onclick=()=>{if(main)show('d');else openDish(genome((Math.random()*9000|0)+1000));};
+$('tabT').onclick=()=>show('t');
+let rFrom='p';const openRules=()=>{rFrom=mode==='r'?rFrom:mode;show('r');try{history.pushState(null,'','#rules');}catch(e){}scrollTo({top:0});};
+$('toRules').onclick=openRules;$('toRules2').onclick=openRules;
+$('rBack').onclick=()=>{show(rFrom||'p');scrollTo({top:0});};
+addEventListener('hashchange',()=>{if(location.hash==='#rules')show('r');else if(mode==='r')show(rFrom||'p');});
+addEventListener('popstate',()=>{if(location.hash==='#rules')show('r');else if(mode==='r')show(rFrom||'p');});$('tabG').onclick=()=>show('g');
+$('tabD').onclick=()=>{if(main)show('d');else openDish(emptyG());};
 $('tabP').onclick=()=>show('p');
 let fr=0,roT=0;
 function loop(){
@@ -1030,10 +1213,10 @@ function loop(){
   if(fr-roT>6){roT=fr;const s=pv.sim,d=pday();
    $('pro').innerHTML=`<span><b>seed ${s.g.seed}</b></span><span>day <b>${d.toLocaleString()}</b> / ${pR.days.toLocaleString()}</span><span>${L('菌端','tips')} <b>${s.tips.length}</b></span><span>${L('結実','fusions')} <b>${s.sparks.length}</b></span>`;
    const m=$('pmsg');m.textContent='';const b=document.createElement('b');b.textContent=d.toLocaleString();
-   if(LANG==='en')m.append(s.tips.length?'Maturing… day ':'',b,s.tips.length?'':' days of life, unfolding since you were born');else m.append(s.tips.length?'熟成中… ':'あなたがこの世に生まれてから ',b,s.tips.length?' 日目':' 日分の生命の広がり');}}
+   const gr=growing(s);if(LANG==='en')m.append(gr?'Maturing… day ':'',b,gr?'':' days of life, unfolding since you were born');else m.append(gr?'熟成中… ':'あなたがこの世に生まれてから ',b,gr?' 日目':' 日分の生命の広がり');}}
 }
 let saved='#ffffff';try{saved=localStorage.getItem('petri-bg3')||saved;}catch(e){}
-buildToday();setBg(saved);requestAnimationFrame(loop);
+buildToday();setBg(saved);if(location.hash==='#rules')show('r');requestAnimationFrame(loop);
 }
 </script>
 </body></html>
