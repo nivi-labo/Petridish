@@ -44,6 +44,7 @@ main{max-width:1680px;margin:0 auto;padding:0 clamp(14px,2vw,26px) 60px}
 .win{border:1px solid var(--ink);background:var(--bg)}
 .wbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 8px;border-bottom:1px solid var(--ink);font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:-.01em}
 .wbar .x{width:11px;height:11px;border:1px solid var(--ink);display:grid;place-items:center;font-size:9px;line-height:1}
+.wbar button.mx{width:24px;height:24px;min-height:24px;padding:0;font-size:13px;line-height:1;display:grid;place-items:center;margin:-3px -4px -3px 0}
 .wbar .t{background:var(--ink);color:var(--bg);padding:1px 5px}
 .wbody{padding:16px 16px 18px}
 .win h2{margin:0 0 6px;font:500 clamp(24px,2.2vw,30px)/1.02 "Inter Tight","Zen Kaku Gothic New",sans-serif;letter-spacing:-.045em}
@@ -108,7 +109,10 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:3px}input[type=color]::-
 .cell canvas{display:block;width:100%;aspect-ratio:1;transition:transform .2s}
 .cell span{display:flex;justify-content:space-between;gap:6px;margin-top:6px;padding-top:5px;border-top:1px solid var(--ink);font:500 10px/1 "IBM Plex Mono",monospace;letter-spacing:-.01em;color:var(--dim)}
 .cell b{font-weight:500;color:var(--ink)}.cell em{font-style:normal}
-#gprev{margin:-6px auto 18px;max-width:820px}
+#gprev{margin:22px auto 0;padding-top:12px;border-top:1px solid var(--ink);max-width:820px;display:block}#gprev[hidden]{display:none}
+.mprev{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.mprev figure{margin:0}.mprev img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border:1px solid var(--ink)}
+.mprev figcaption{font-size:9px;margin:3px 0 2px;letter-spacing:-.01em}.mprev .pbar{height:8px}
 /* dish & personal */
 .dish{display:grid;grid-template-columns:var(--dishW) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:start;margin-top:8px}
 .stage{position:sticky;top:10px}
@@ -210,9 +214,9 @@ form.who .cta{justify-self:start}
   <div class="win gwin"><div class="wbar"><span class="t">Gallery</span><span><span data-t>plates 12 · タップで拡大して接種</span></span><span class="x">×</span></div>
    <div class="wbody"><div class="tools"><span class="lab"><span data-t>背景</span></span><span class="tools" id="bgs"></span>
     <input type="color" id="bgc" value="#ffffff" aria-label="背景色を選ぶ" data-ta="aria-label"></div>
-    <div class="tools"><label class="btn"><span data-t>画像の色で生成</span><input type="file" id="imgf2" accept="image/*" class="vh"></label><button id="imgOff" hidden><span data-t>ランダム色に戻す</span></button><button id="reseed"><span data-t>再培養</span></button><button id="gsave" class="cta"><span data-t>12枚を画像に</span><i>→</i></button></div></div></div>
-  <div class="ipv" id="gprev" hidden></div>
+    <div class="tools"><label class="btn"><span data-t>画像の色で生成（1〜12枚）</span><input type="file" id="imgf2" accept="image/*" multiple class="vh"></label><button id="imgOff" hidden><span data-t>ランダム色に戻す</span></button><button id="reseed"><span data-t>再培養</span></button><button id="gsave" class="cta"><span data-t>12枚を画像に</span><i>→</i></button></div></div></div>
   <div class="grid" id="grid"></div>
+  <div class="ipv" id="gprev" hidden></div>
  </section>
  <section id="viewD" hidden>
   <div class="dish">
@@ -255,7 +259,7 @@ form.who .cta{justify-self:start}
   </div>
  </section>
 </main>
-<div id="modal" hidden><div class="box win"><div class="wbar"><span class="t">Export</span><span class="x">×</span></div><div class="wbody"><img id="snapImg" alt="保存用の画像" data-ta="alt"><p id="mhint"><span data-t>画像を長押し（右クリック）で保存できます</span></p>
+<div id="modal" hidden><div class="box win"><div class="wbar"><span class="t">Export</span><button class="x mx" id="mx" type="button" aria-label="Close">×</button></div><div class="wbody"><img id="snapImg" alt="保存用の画像" data-ta="alt"><p id="mhint"><span data-t>画像を長押し（右クリック）で保存できます</span></p>
  <div class="row" style="justify-content:center"><button id="close"><span data-t>閉じる</span></button><button id="dlBtn" class="cta" hidden><span data-t>画像を保存</span><i>→</i></button></div><p id="mstat" aria-live="polite"></p></div></div></div>
 <script>
 {
@@ -569,7 +573,7 @@ const EN={'表示切替':'View','トップ':'Today','ギャラリー':'Gallery',
  '今日の日付から育つシャーレ':'A dish growing from today’s date','画像にする':'Save image','シャーレ画面で開く':'Open in Dish',
  '毎日0時に接種され、1分ごとに1ステップずつ育ちます。12枚のランダムなシャーレは「ギャラリー」にあります。':'Inoculated at midnight every day, it grows one step per minute. Twelve random plates live in Gallery.',
  'plates 12 · タップで拡大して接種':'plates 12 · tap to open and inoculate','背景':'Background','背景色を選ぶ':'Pick a background colour',
- '画像の色で生成':'Colours from image','ランダム色に戻す':'Back to random colours','再培養':'Re-culture','12枚を画像に':'Save all 12',
+ '画像の色で生成':'Colours from image','画像の色で生成（1〜12枚）':'Colours from 1–12 images','ランダム色に戻す':'Back to random colours','再培養':'Re-culture','12枚を画像に':'Save all 12',
  '培養中のシャーレ。タップで接種':'Growing dish. Tap to inoculate','接種する菌株':'Strain to inoculate','シャーレをタップで接種、なぞると画線培養':'Tap the dish to inoculate, drag to streak',
  '培養':'Culture','異なる菌株は阻止帯をつくり、栄養が尽きると成長が止まります':'Different strains form inhibition zones; growth stops when nutrients run out',
  '一時停止':'Pause','速度 1×':'Speed 1×','速度 2×':'Speed 2×','新しいシャーレ':'New dish','空の培地':'Empty medium','結実':'Fusion','注記':'Notes',
@@ -697,7 +701,8 @@ $('dlBtn').onclick=async()=>{if(!dl)return;if(!dlBlob){$('mstat').textContent=L(
  catch(e){const c=e&&e.code;$('mstat').textContent=c==='declined'?L('保存をキャンセルしました。','Save cancelled.'):c==='rate_limited'?L('少し待ってからもう一度押してください。','Wait a moment and try again.'):
   c==='host_unavailable'?L('このアプリでは保存できません。ブラウザかパソコンで開くと保存できます。','This app can’t save files. Open the page in a browser or on a computer.'):L('この画面では保存できません。画像の長押しを試してください。','Saving isn’t available here. Try long-pressing the image.');
   if(c==='host_unavailable'||c==='unavailable')$('dlBtn').hidden=true;}};
-$('close').onclick=()=>{$('modal').hidden=true;};$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').hidden=true;});
+$('close').onclick=()=>{$('modal').hidden=true;};$('mx').onclick=()=>{$('modal').hidden=true;};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)$('modal').hidden=true;});$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').hidden=true;});
 /* background */
 const BGS=['#ffffff','#f4f2ee','#eeebf6','#cbbcff','#111111'];
 function setBg(h){LIGHT=lum(hx(h))>.55;root.style.setProperty('--bg',h);root.style.colorScheme=LIGHT?'light':'dark';
@@ -713,12 +718,12 @@ $('bgs').addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(b
 $('bgc').addEventListener('input',e=>setBg(e.target.value));
 /* gallery */
 const grid=$('grid'),N=12,GW=small?150:200;let views=[],gi=0;
-let gPal=null;
+let gPals=null,gUrls=[];
 function buildGallery(){
  const base=(Math.random()*9000|0)+1000;grid.innerHTML='';views=[];
- for(let i=0;i<N;i++){const g=genome(base+i*37),b=document.createElement('button');b.className='cell';if(gPal){g.palObj=palFrom(gPal,i);g.pat+=' · img';}
+ for(let i=0;i<N;i++){const g=genome(base+i*37),b=document.createElement('button');b.className='cell';let gi_=-1;if(gPals){const n=gPals.length;gi_=i%n;g.palObj=palFrom(gPals[gi_],Math.floor(i/n)+i);g.pat+=' · img'+(gi_+1);}
   b.setAttribute('aria-label',L('プレート '+pad(g.seed%10000,4)+' を開く','Open plate '+pad(g.seed%10000,4)));
-  b.innerHTML=`<canvas></canvas><span class="mono"><b>PL-${pad(g.seed%10000,4)}</b><em>${[...new Set(g.cols.map(c=>CODES[c.t]))].join('·')}</em></span>`;
+  b.innerHTML=`<canvas></canvas><span class="mono"><b>PL-${pad(g.seed%10000,4)}</b><em>${gi_>=0?'IMG '+(gi_+1)+' · ':''}${[...new Set(g.cols.map(c=>CODES[c.t]))].join('·')}</em></span>`;
   grid.appendChild(b);const v=new View(b.querySelector('canvas'),GW,g);views.push(v);b.addEventListener('click',()=>openDish(g));}
  requestAnimationFrame(()=>views.forEach(v=>v.size()));
 }
@@ -775,8 +780,15 @@ $('imgAgain').onclick=()=>{if(imgPal)imgDish((Math.random()*9000|0)+1000);};
 $('imgCust').onclick=()=>{if(!imgPal)return;const p=palFrom(imgPal,0);$('cm1').value=toHex(p.m[0]);$('cm2').value=toHex(p.m[3]);
  ['cs1','cs2','cs3'].forEach((id,i)=>$(id).value=toHex(p.c[Math.min(p.c.length-1,Math.round(i*(p.c.length-1)/2))]));cust=true;paintUI();
  const a=hx($('cm1').value),b=hx($('cm2').value);main.sim.setMedia([a,mixc(a,b,.35),b,mixc(a,b,.7),a]);main.render();};
-$('imgf2').addEventListener('change',e=>loadImg(e.target.files[0],cl=>{gPal=cl;$('gprev').innerHTML=prevHTML(cl,imgUrl);$('gprev').hidden=false;$('imgOff').hidden=false;buildGallery();}));
-$('imgOff').onclick=()=>{gPal=null;$('gprev').hidden=true;$('imgOff').hidden=true;buildGallery();};
+function prevMulti(){const n=gPals.length;return`<div class="mprev">${gPals.map((cl,k)=>`<figure><img src="${gUrls[k]}" alt="${L('抽出元の画像','Source image')} ${k+1}"><figcaption class="mono">IMG ${k+1}</figcaption><div class="pbar">${cl.map(o=>`<span style="flex:${o.f.toFixed(3)};background:${toHex(o.c)}"></span>`).join('')}</div></figure>`).join('')}</div>
+ <p class="pinfo mono">${L(`${n}枚の画像 → 12枚のシャーレ`,`${n} image${n>1?'s':''} → 12 plates`)}${n===1?L('（12枚すべてこの画像の色）',' (all 12 use its colours)'):n<12?L('（足りない分は順番にくり返します）',' (images repeat in turn)'):''}</p>`;}
+function loadOne(file){return new Promise(res=>{const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const cl=extract(im);res(cl?{cl,url}:null);};im.onerror=()=>res(null);im.src=url;});}
+$('imgf2').addEventListener('change',async e=>{const fs=[...e.target.files].filter(f=>/^image\//.test(f.type)).slice(0,12);if(!fs.length)return;
+ const got=(await Promise.all(fs.map(loadOne))).filter(Boolean);e.target.value='';if(!got.length)return;
+ gUrls.forEach(u=>URL.revokeObjectURL(u));gPals=got.map(o=>o.cl);gUrls=got.map(o=>o.url);
+ $('gprev').innerHTML=prevMulti();$('gprev').hidden=false;$('imgOff').hidden=false;buildGallery();
+ requestAnimationFrame(()=>{const y=$('grid').getBoundingClientRect().top+scrollY-12;if(y<scrollY||y>scrollY+innerHeight*.5)scrollTo({top:y,behavior:'smooth'});});});
+$('imgOff').onclick=()=>{gPals=null;gUrls.forEach(u=>URL.revokeObjectURL(u));gUrls=[];$('gprev').hidden=true;$('imgOff').hidden=true;buildGallery();};
 /* dish */
 const DW=small?400:520,SPD=[.5,1,2,4];let main=null,playing=true,sel='hy',spd=1,drag=null,cust=false;
 const dc=$('dc');ro.observe(dc);
@@ -997,7 +1009,7 @@ $('lang').onclick=()=>{LANG=LANG==='en'?'ja':'en';try{localStorage.setItem('petr
  $('play').textContent=playing?L('一時停止','Pause'):L('再生','Play');$('spd').textContent=L('速度 ','Speed ')+SPD[spd]+'×';
  $('pplay').textContent=pplay?L('一時停止','Pause'):L('再生','Play');$('pspd').textContent=L('速度 ','Speed ')+SPD[pspd]+'×';
  if(gBuilt)views.forEach((v,i)=>{const c=grid.children[i];if(c)c.setAttribute('aria-label',L('プレート ','Open plate ')+pad(v.sim.g.seed%10000,4)+L(' を開く',''));});
- if(imgPal&&!$('gprev').hidden)$('gprev').innerHTML=prevHTML(gPal||imgPal,imgUrl);if(imgPal&&!$('dprev').hidden)$('dprev').innerHTML=prevHTML(imgPal,imgUrl);
+ if(gPals&&!$('gprev').hidden)$('gprev').innerHTML=prevMulti();if(imgPal&&!$('dprev').hidden)$('dprev').innerHTML=prevHTML(imgPal,imgUrl);
  const bg=$('bgc').value;$('bgs').querySelectorAll('[data-bg]').forEach(b=>b.setAttribute('aria-label',L('背景','Background')+' '+b.dataset.bg));};
 /* views */
 let mode='t',gBuilt=false;
