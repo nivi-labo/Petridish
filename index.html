@@ -596,7 +596,7 @@ class Sim{
   const r=this.mr,W=this.W,pal=this.pal.c,an=r()*TAU,rr=.08+r()*.28,x=W/2+Math.cos(an)*rr*W,y=W/2+Math.sin(an)*rr*W,t=['ri','co','ye','de','ri'][(k-1)%5],R0=W*(.07+r()*.04);
   for(let yy=Math.max(0,(y-R0*1.3)|0);yy<Math.min(W,y+R0*1.3);yy++)for(let xx=Math.max(0,(x-R0*1.3)|0);xx<Math.min(W,x+R0*1.3);xx++){const dx=xx-x,dy=yy-y;
    if(dx*dx+dy*dy<(R0*1.25)**2){const i=yy*W+xx;this.dens[i]*=.08;this.own[i]=0;this.nut[i]=.95;}}
-  const COOL=[['#ffffff','#bfe6ff','#3f8fd8','#142a6b'],['#f2fffb','#9fe8d8','#1f9c9a','#0b3b4a'],['#f4f0ff','#c3b5ff','#6b5bd6','#23185e'],['#eefaff','#8fd0e8','#2c6f9e','#0d1f3a'],['#ffffff','#b8f0ff','#4cc3e0','#10406a']],pick=COOL[(k-1+((r()*COOL.length)|0))%COOL.length].map(hx);
+  const pick=visPal(this.pal,k,r());
   const col=this.newCol(t,{stops:pick,op:1,rmax:R0/W,over:{ign:1,sp:TYPES[t].sp*1.6},pg:.5,sh:.3});
   if(!col)return;col.vis=true;this.seed(col,x,y,16);
  }
@@ -710,6 +710,20 @@ function reading(name,ds,now){
 }
 const TEXS=[{k:'lum',op:.8,dm:.2,knob:true,pg:.9},{k:'mist',op:.5,dm:.1,knob:true,pg:.6},{k:'velvet',op:1,dm:.55,knob:false,pg:.5},{k:'film',op:.92,dm:.4,knob:false,pg:.8}];
 const TEXN={lum:['発光','Luminous'],mist:['霧','Mist'],velvet:['ベルベット','Velvet'],film:['水膜','Water film']};
+
+/* sRGB <-> OKLab, used to tune visitor colonies to each plate's own palette */
+const _lin=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;},_gam=v=>255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055);
+function rgb2ok(c){const r=_lin(c[0]),g=_lin(c[1]),b=_lin(c[2]);
+ const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s];}
+function ok2rgb(L,a,b){const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+ return[_gam(4.0767416621*l-3.3077115913*m+.2309699292*s),_gam(-1.2684380046*l+2.6097574011*m-.3413193965*s),_gam(-.0041960863*l-.7034186147*m+1.707614701*s)];}
+function okLCH(L,C,h){for(let k=0;k<24;k++){const c=ok2rgb(L,C*Math.cos(h),C*Math.sin(h));if(c.every(v=>v>=-.5&&v<=255.5))return c.map(v=>Math.round(Math.min(255,Math.max(0,v))));C*=.88;}
+ return ok2rgb(L,0,0).map(v=>Math.round(Math.min(255,Math.max(0,v))));}
+// a 4-stop ramp (white tip → light → body → deep) on a hue taken from the plate itself, nudged 18–34° so the visitor reads as a guest but still belongs
+function visPal(pal,k,u){const src=[...pal.c,...pal.m].map(c=>{const o=rgb2ok(c);return{C:Math.hypot(o[1],o[2]),h:Math.atan2(o[2],o[1])};}).filter(o=>o.C>.035).sort((a,b)=>b.C-a.C);
+ const base=src.length?src[(k-1)%Math.min(src.length,3)]:{C:.1,h:4.0},h=base.h+(k%2?1:-1)*(.31+u*.28),C=Math.min(.19,Math.max(.09,base.C*1.1));
+ return[okLCH(.985,.012,h),okLCH(.88,C*.5,h),okLCH(.64,C,h),okLCH(.3,C*.7,h)];}
 /* values are rounded so a shared link (which carries no name or birth date) redraws the identical plate */
 const RQ=(k,v)=>typeof v==='number'?(Math.abs(v)>=10?Math.round(v):+v.toFixed(3)):v;
 function personal(name,R){
